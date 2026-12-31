@@ -526,27 +526,27 @@ const BACKS=[
 ["Nature", "photo-nature-024", "Red rock spires"],
 ["Nature", "photo-nature-027", "Red sail"],
 ["Nature", "photo-nature-028", "Campfire"],
-["Cats", "photo-cat-play", "Playtime"],
-["Cats", "photo-cat-dream", "Sweet dreams"],
+["Cats", "photo-cat-play", "Playtime", 2],
+["Cats", "photo-cat-dream", "Sweet dreams", 2],
 ["Cats", "photo-cat-watch", "Watching you"],
 ["Cats", "photo-cat-003", "Porch kittens"],
 ["Cats", "photo-cat-011", "Big stretch"],
-["Cats", "photo-cat-016", "Box nap"],
+["Cats", "photo-cat-016", "Box nap", 2],
 ["Cats", "photo-cat-019", "Gray kitten"],
-["Cats", "photo-cat-022", "Table boss"],
+["Cats", "photo-cat-022", "Table boss", 2],
 ["Cats", "photo-cat-026", "Black cat in the grass"],
 ["Cats", "photo-cat-044", "Kitten cuddle"],
 ["Cats", "photo-cat-045", "Kitten pile"],
-["Cats", "photo-cat-046", "Peekaboo"],
-["Cats", "photo-cat-049", "Tub explorer"],
+["Cats", "photo-cat-046", "Peekaboo", 2],
+["Cats", "photo-cat-049", "Tub explorer", 2],
 ["Cats", "photo-cat-056", "Ready to travel"],
-["Cats", "photo-cat-060", "Golden eyes"],
-["Cats", "photo-cat-061", "Curled up together"],
+["Cats", "photo-cat-060", "Golden eyes", 2],
+["Cats", "photo-cat-061", "Curled up together", 2],
 ["Cats", "photo-cat-064", "Sleepy face"],
 ["Cats", "photo-cat-065", "Cat in the planter"],
 ["Cats", "photo-cat-067", "Bathtub stare"],
 ["Cats", "photo-cat-071", "Black kitten"],
-["Cats", "photo-cat-072", "Banana cat"],
+["Cats", "photo-cat-072", "Banana cat", 2],
 ["Cats", "photo-cat-075", "Two of a kind"],
 ["Wildlife", "photo-wildlife-002", "Elephants"],
 ["Wildlife", "photo-wildlife-003", "Black rabbit"],
@@ -557,7 +557,7 @@ const BACKS=[
 ["Wildlife", "photo-wildlife-027", "Squirrel on the boat"],
 ["Wildlife", "photo-wildlife-028", "Curious squirrel"],
 ["Wildlife", "photo-wildlife-030", "Paw prints in snow"],
-["Wildlife", "photo-wildlife-033", "White peacock"]].map(([group,id,name])=>({group,id,name,file:'backs/'+id+'.webp'}))
+["Wildlife", "photo-wildlife-033", "White peacock"]].map(([group,id,name,v])=>({group,id,name,file:'backs/'+id+(v?'-'+v:'')+'.webp'}))
 ];
 const SCENES=[
   {id:'reef',name:'Ocean reef'},
@@ -624,7 +624,7 @@ async function useBack(id){
   const data=b.mine?(await mineData(id)).data:b.file?await download(b.file):null;
   if(turn!=backTurn)return;
   showBack(b,data);remember('solitaire-back',b.id);
-  if(data&&!b.mine)await keep('back',{id:b.id,data});else await drop('back');
+  if(data&&!b.mine)await keep('back',{id:b.id,file:b.file,data});else await drop('back');
 }
 (async()=>{
   const want=recall('solitaire-back')||'';
@@ -640,7 +640,12 @@ async function useBack(id){
   backStyle.textContent='.card.down{background:#17324a}';
   const turn=backTurn,v=await kept('back',b.id);
   if(turn!=backTurn)return;
-  if(v)return showBack(b,v.data);
+  if(v){
+    showBack(b,v.data);
+    // The picture has been redone since it was saved: fetch the new one, and keep the old one until it arrives.
+    if((v.file||'backs/'+b.id+'.webp')!=b.file)await useBack(b.id).catch(()=>{});
+    return;
+  }
   try{await useBack(b.id)}catch(e){if(backTurn==turn+1)showBack(BACKS[0])}
 })();
 
