@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://chrismkirk1988-afk.github.io/solitaire/media/; img-src 'self' https://chrismkirk1988-afk.github.io/solitaire/media/ data: blob:; media-src 'self' https://chrismkirk1988-afk.github.io/solitaire/media/ blob:; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; base-uri 'none'">
 <title>Solitaire</title>
-<meta name="claude:search" content="A Klondike solitaire card game where every deal can be won. Drag any face-up card, or tap it to send it to its best spot, with undo and auto-complete buttons, a menu for new game and start over, and a Library with separate sections for card backs and table backgrounds. The table sits over a living scene such as an ocean reef, rainforest, savanna, desert, prairie, forest, wetland or arctic, or a video background with saltwater fish swimming in and out of caves, a walking crab, an octopus, a sea turtle, a passing whale and dolphin, jellyfish and bubbles, and the card backs include a gold art deco mermaid statue at sunset, the same statue at midnight, reef fish, painted landscapes, and photos of cats, flowers, nature and wildlife.">
+<meta name="claude:search" content="A Klondike solitaire card game where every deal can be won. Drag any face-up card, or tap it to send it to its best spot, with undo and auto-complete buttons, a menu for new game and start over, and a Library with separate sections for card backs and table backgrounds, where players can also make their own from a photo or a short video. The table sits over a living scene such as an ocean reef, rainforest, savanna, desert, prairie, forest, wetland or arctic, or a video background with saltwater fish swimming in and out of caves, a walking crab, an octopus, a sea turtle, a passing whale and dolphin, jellyfish and bubbles, and the card backs include a gold art deco mermaid statue at sunset, the same statue at midnight, reef fish, painted landscapes, and photos of cats, flowers, nature and wildlife.">
 <style>
 :root{--felt:#2f7d4f;--felt2:#256b42;--card:#fbfaf6;--ink:#1c1c1c;--red:#c62828;--back1:#27508f;--back2:#1d3c6e;--sel:#ffd54a;--btn:#f2efe6;--btntx:#1c1c1c;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -27,7 +28,7 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 .card .tl{position:absolute;left:calc(var(--w)*.07);top:calc(var(--w)*.03);font-size:calc(var(--w)*.28);line-height:1.1}
 .card .mid{position:absolute;right:calc(var(--w)*.08);bottom:calc(var(--w)*.04);font-size:calc(var(--w)*.5);line-height:1}
 .card.down{background:#0a2630;border:2px solid var(--card)}
-#tank,#land,#film{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#tank,#land,#film,#photo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 [hidden]{display:none!important}
 #menu{position:relative}
 #menuList{position:absolute;right:0;top:calc(100% + 6px);z-index:200;min-width:176px;padding:6px;border-radius:12px;background:var(--btn);box-shadow:0 10px 28px rgba(0,20,40,.55);text-shadow:none}
@@ -69,6 +70,35 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 .door .note{margin-top:4px;font-size:15px;color:#cfc3e6}
 .door:focus-visible{outline:3px solid #ffd873;outline-offset:2px}
 #mv{background:rgba(4,30,50,.5);border-radius:14px;padding:5px 12px}
+
+#photo{overflow:hidden;background:#0d2233}
+#photoImg{position:absolute;max-width:none}
+#photoDim{position:absolute;inset:0;background:#000}
+#libHint.alert{padding:12px 14px;border:1px solid #e9bf5a;border-radius:12px;background:rgba(233,191,90,.16);color:#fff3d2}
+.own{display:flex;flex-direction:column;align-items:center;gap:2px}
+.del{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:#f0b9ad;font:inherit;font-size:14px;text-decoration:underline}
+.del.sure{background:#8f2a24;color:#fff;text-decoration:none}
+.add .pic{border-style:dashed;border-color:#e9bf5a;background:rgba(233,191,90,.1);box-shadow:none}
+.plus{position:absolute;inset:0;display:grid;place-content:center;font:300 64px/1 Georgia,serif;color:#f3d789}
+#maker{position:fixed;inset:0;z-index:70;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(#0c1730,#241a4a 55%,#0b2a4a);color:#f8ecd0;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+#maker h1{margin:0;font:600 26px/1.1 Georgia,"Times New Roman",serif;color:#f3d789}
+#maker p{margin:0;max-width:520px;text-align:center;font-size:15px}
+#maker .fine{font-size:14px;color:#cfc3e6}
+#makerView{flex:none;touch-action:none;cursor:grab;border:3px solid #fbfaf6;border-radius:12px;box-sizing:content-box;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+#maker .row{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:10px;width:min(100%,440px);font-size:16px}
+#maker input[type=range]{width:100%;height:44px;margin:0;accent-color:#e9bf5a}
+#makerName{min-height:44px;box-sizing:border-box;width:100%;padding:0 12px;border:1px solid #d3a03c;border-radius:10px;background:rgba(10,20,40,.6);color:#f8ecd0;font:inherit;font-size:16px}
+#maker .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#maker button{min-height:46px;padding:0 16px;border:1px solid #d3a03c;border-radius:10px;background:rgba(10,20,40,.6);color:#f8ecd0;font:inherit;font-size:16px}
+#maker #makerSave{background:#e9bf5a;color:#1d1430;font-weight:600}
+#maker button:disabled{opacity:.5}
+#maker :focus-visible,.del:focus-visible{outline:3px solid #ffd873;outline-offset:2px}
+
+#photo.over{background:none}
+#photo.over #photoImg{display:none}
+#maker small{display:block;margin-top:-6px;font-size:14px;color:#cfc3e6}
+#maker.working #makerView{cursor:progress}
+#maker input:disabled{opacity:.4}
 .card.sel{outline:3px solid var(--sel);outline-offset:-1px;z-index:5}
 #win{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff;font-size:28px;z-index:50}
 #win button{background:var(--sel);color:#222;border:0;border-radius:10px;padding:12px 22px;font-size:18px}
@@ -78,6 +108,7 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 <canvas id="tank" aria-hidden="true"></canvas>
 <canvas id="land" aria-hidden="true" hidden></canvas>
 <video id="film" aria-hidden="true" muted loop playsinline disablepictureinpicture hidden></video>
+<div id="photo" aria-hidden="true" hidden><img id="photoImg" alt=""><div id="photoDim"></div></div>
 <div id="app">
   <div id="bar">
     <button id="undo">Undo</button>
@@ -100,6 +131,18 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
   <p id="libHint">Tap a card back to use it.</p>
   <div id="libJump"></div>
   <div id="libGrid"></div>
+</div>
+<div id="maker" role="dialog" aria-modal="true" aria-labelledby="makerTitle" hidden>
+  <h1 id="makerTitle">Make a card back</h1>
+  <canvas id="makerView" tabindex="0" role="img" aria-label="Preview of your picture. Use the arrow keys to move it."></canvas>
+  <p id="makerNote" role="status"></p>
+  <label class="row" id="makerStartRow" hidden><span>Start</span><span><input id="makerStart" type="range" min="0" max="1" step="0.1" value="0"><small id="makerStartText"></small></span></label>
+  <label class="row"><span>Zoom</span><input id="makerZoom" type="range" min="1" max="5" step="0.01" value="1"></label>
+  <label class="row" id="makerDimRow"><span>Darken</span><input id="makerDim" type="range" min="0" max="0.7" step="0.01" value="0.15"></label>
+  <label class="row"><span>Name</span><input id="makerName" type="text" maxlength="30" autocomplete="off"></label>
+  <div class="acts"><button id="makerCancel">Cancel</button><button id="makerOther">Choose another</button><button id="makerSave">Save and use</button></div>
+  <p class="fine">What you use stays on this device. The game never uploads it. Videos play without sound.</p>
+  <input id="makerFile" type="file" accept="image/*" hidden>
 </div>
 <div id="win"><div>You won!</div><button id="again">Play again</button></div>
 <script>
@@ -415,6 +458,7 @@ const SCENES=[
 ["clownfish", "Clownfish", "1.4 MB"]].map(([id,name,size])=>({id,name,size,still:'backgrounds/'+id+'.webp',file:'backgrounds/'+id+'.mp4'}))
 ].map(s=>({group:s.file?'Real videos':'Living worlds',...s}));
 const canUse=b=>EVERYTHING_UNLOCKED||OWNED.has(b.id);
+const MINE={backs:[],scenes:[]};
 const recall=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -432,6 +476,13 @@ const slot=async(mode,run)=>{
 const keep=(k,v)=>slot('readwrite',s=>s.put(v,k)).catch(()=>{});
 const drop=k=>slot('readwrite',s=>s.delete(k)).catch(()=>{});
 const kept=(k,id)=>slot('readonly',s=>s.get(k)).then(v=>v&&v.id==id?v:null).catch(()=>null);
+const mineData=id=>slot('readonly',s=>s.get('mine:'+id));
+const mineReady=slot('readonly',s=>s.getAll(IDBKeyRange.bound('mine:','mine:\uffff'))).then(l=>l.sort((a,b)=>b.made-a.made).forEach(({data,...info})=>MINE[info.kind]&&MINE[info.kind].push({...info,mine:true,group:'Made by you'}))).catch(()=>{});
+// Where a picture lands when it fills a W by H space, centred on its focus point.
+function place(iw,ih,W,H,o){
+  const s=Math.max(W/iw,H/ih)*(o.zoom||1),w=iw*s,h=ih*s,at=(f,full,size)=>Math.min(0,Math.max(full-size,full/2-f*size));
+  return{x:at(o.fx,W,w),y:at(o.fy,H,h),w,h};
+}
 async function download(path){
   const r=await fetch(MEDIA+path);
   if(!r.ok)throw new Error(path+' '+r.status);
@@ -443,21 +494,29 @@ const backStyle=document.head.appendChild(document.createElement('style'));
 let back=BACKS[0],backUrl='',backTurn=0;
 function showBack(b,data){
   const old=backUrl;
-  backUrl=data?URL.createObjectURL(new Blob([data],{type:'image/webp'})):'';
+  backUrl=data?URL.createObjectURL(new Blob([data],{type:b.mine?'image/jpeg':'image/webp'})):'';
   back=b;b.now=data?'#0a1420 url("'+backUrl+'") 0 0/100% 100% no-repeat':b.bg;
   backStyle.textContent='.card.down{background:'+b.now+'}';
   if(old)URL.revokeObjectURL(old);
 }
 async function useBack(id){
-  const b=BACKS.find(b=>b.id==id&&canUse(b)),turn=++backTurn;
+  const b=[...MINE.backs,...BACKS].find(b=>b.id==id&&canUse(b)),turn=++backTurn;
   if(!b)return;
-  const data=b.file?await download(b.file):null;
+  const data=b.mine?(await mineData(id)).data:b.file?await download(b.file):null;
   if(turn!=backTurn)return;
   showBack(b,data);remember('solitaire-back',b.id);
-  if(data)await keep('back',{id:b.id,data});else await drop('back');
+  if(data&&!b.mine)await keep('back',{id:b.id,data});else await drop('back');
 }
 (async()=>{
-  const b=BACKS.find(b=>b.id==recall('solitaire-back')&&canUse(b))||BACKS[0];
+  const want=recall('solitaire-back')||'';
+  if(want.startsWith('mine-')){
+    backStyle.textContent='.card.down{background:#17324a}';
+    const turn=backTurn;await mineReady;
+    if(turn==backTurn)await useBack(want).catch(()=>{});
+    if(!back.now)showBack(BACKS[0]);
+    return;
+  }
+  const b=BACKS.find(b=>b.id==want&&canUse(b))||BACKS[0];
   if(!b.file)return showBack(b);
   backStyle.textContent='.card.down{background:#17324a}';
   const turn=backTurn,v=await kept('back',b.id);
@@ -467,34 +526,46 @@ async function useBack(id){
 })();
 
 // Background
-let scene=SCENES[0],sceneTurn=0,filmUrl='',stillUrl='';
+let scene=SCENES[0],sceneTurn=0,filmUrl='',stillUrl='',photo=null;
+function fitPhoto(){if(!photo)return;const p=place(photo.w,photo.h,innerWidth,innerHeight,photo);(photo.video?film:$('photoImg')).style.cssText=(photo.video?'right:auto;bottom:auto;object-fit:fill;max-width:none;':'')+`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`}
+addEventListener('resize',fitPhoto);
 const film=$('film'),calm=matchMedia('(prefers-reduced-motion: reduce)');
 function playFilm(){if(filmUrl&&!document.hidden&&!calm.matches&&film.paused)film.play().catch(()=>{})}
 function showScene(s,v){
   const old=[filmUrl,stillUrl];
   scene=s;filmUrl=stillUrl='';
+  photo=s.mine?s:null;$('photo').hidden=!s.mine;
+  film.style.cssText='';$('photo').classList.toggle('over',!!s.video);
+  if(s.mine){
+    $('photoDim').style.opacity=s.dim;fitPhoto();
+    if(s.video){$('photoImg').removeAttribute('src');v={data:v.film.data,mime:v.film.mime,still:v.data,pic:'image/jpeg'}}
+    else{stillUrl=URL.createObjectURL(new Blob([v.data],{type:'image/jpeg'}));$('photoImg').src=stillUrl;v=null}
+  }else $('photoImg').removeAttribute('src');
   if(v){
-    filmUrl=URL.createObjectURL(new Blob([v.data],{type:'video/mp4'}));
-    stillUrl=URL.createObjectURL(new Blob([v.still],{type:'image/webp'}));
+    filmUrl=URL.createObjectURL(new Blob([v.data],{type:v.mime||'video/mp4'}));
+    stillUrl=URL.createObjectURL(new Blob([v.still],{type:v.pic||'image/webp'}));
     film.poster=stillUrl;film.src=filmUrl;film.muted=true;playFilm();
   }else if(film.src){film.pause();film.removeAttribute('src');film.removeAttribute('poster');film.load()}
   film.hidden=!v;$('tank').hidden=s!=SCENES[0];LAND.show(s.live?s.id:'');
   old.forEach(u=>u&&URL.revokeObjectURL(u));
 }
 async function useScene(id){
-  const s=SCENES.find(s=>s.id==id&&canUse(s)),turn=++sceneTurn;
+  const s=[...MINE.scenes,...SCENES].find(s=>s.id==id&&canUse(s)),turn=++sceneTurn;
   if(!s)return;
   let v=null;
+  if(s.mine){v=await mineData(id);if(!v)throw new Error('gone');if(s.video){v.film=await slot('readonly',t=>t.get('film:'+id));if(!v.film)throw new Error('gone')}}
   if(s.file){const[data,still]=await Promise.all([download(s.file),download(s.still)]);v={id:s.id,data,still}}
   if(turn!=sceneTurn)return;
   showScene(s,v);remember('solitaire-scene',s.id);
-  if(v)await keep('scene',v);else await drop('scene');
+  if(s.file)await keep('scene',v);else await drop('scene');
 }
 film.addEventListener('error',()=>{if(filmUrl)showScene(SCENES[0])});
 document.addEventListener('visibilitychange',()=>document.hidden?film.pause():playFilm());
 document.addEventListener('pointerup',playFilm,true);
 (async()=>{
-  const s=SCENES.find(s=>s.id==recall('solitaire-scene')&&canUse(s));
+  const want=recall('solitaire-scene')||'';
+  if(want.startsWith('mine-')){const turn=sceneTurn;await mineReady;if(turn==sceneTurn)await useScene(want).catch(()=>{});return}
+  const s=SCENES.find(s=>s.id==want&&canUse(s));
   if(!s||s==SCENES[0])return;
   const turn=sceneTurn,v=await(s.file?kept('scene',s.id):null);
   if(turn!=sceneTurn)return;
@@ -515,6 +586,13 @@ function reefPicture(){
 }
 function picture(b,saved){
   const pic=make('span','pic');
+  if(b.mine){mineData(b.id).then(async v=>{
+    const u=URL.createObjectURL(new Blob([v.data],{type:'image/jpeg'})),i=new Image();i.alt='';i.src=u;
+    try{await i.decode()}finally{URL.revokeObjectURL(u)}
+    if(b.kind=='backs')return pic.append(i);
+    const c=document.createElement('canvas'),g=c.getContext('2d');c.width=480;c.height=360;
+    const p=place(b.w,b.h,480,360,b);g.drawImage(i,p.x,p.y,p.w,p.h);g.fillStyle='rgba(0,0,0,'+b.dim+')';g.fillRect(0,0,480,360);pic.append(c);
+  }).catch(()=>{});return pic}
   if(b==SCENES[0])pic.style.background=reefPicture();
   else if(b.live)setTimeout(()=>{if(pic.isConnected)pic.append(LAND.still(b.id))},40+60*SCENES.indexOf(b));
   else if(!b.file)pic.style.background=b.bg;
@@ -529,7 +607,8 @@ function picture(b,saved){
 function notes(){
   const r=ROOMS[room];if(!r)return;
   for(const el of $('libGrid').querySelectorAll('.pick')){
-    const b=r.list.find(b=>b.id==el.dataset.id),on=b==r.now();
+    const b=[...MINE[room],...r.list].find(b=>b.id==el.dataset.id),on=b&&b==r.now();
+    if(!b)continue;
     el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);
     el.querySelector('.note').textContent=!canUse(b)?'Locked':fetching==b.id?'Loading…':failed==b.id?'Could not load. Check the internet and tap again.':on?'In use':b.size?'Video, '+b.size:'Tap to use';
   }
@@ -546,9 +625,9 @@ function openRoom(name){
   const r=ROOMS[name],grid=$('libGrid');
   grid.className=name||'home';$('lib').scrollTop=0;
   $('libTitle').textContent=r?r.title:'Library';
-  $('libHint').textContent=r?r.hint:'What would you like to change?';
+  $('libHint').textContent=r?r.hint:'What would you like to change?';$('libHint').classList.remove('alert');
   $('libBackText').textContent=r?'Library':'Back to game';
-  const groups=r?[...new Set(r.list.map(b=>b.group))].filter(Boolean):[];
+  const groups=r?['Made by you',...new Set(r.list.map(b=>b.group))].filter(Boolean):[];
   $('libJump').hidden=groups.length<2;
   $('libJump').replaceChildren(...groups.map(g=>{const el=make('button','',g);el.onclick=()=>$('g-'+g).scrollIntoView({block:'start'});return el}));
   if(!r){
@@ -560,11 +639,20 @@ function openRoom(name){
     }));
     return;
   }
-  let group;
-  grid.replaceChildren(...r.list.flatMap(b=>{
+  const add=make('button','pick add');add.id='makeOwn';
+  const plus=make('span','pic');plus.append(make('span','plus','+'));
+  add.append(plus,make('span','name','Make your own'),make('span','note',name=='scenes'?'Use a photo or short video':'Use a photo'));add.onclick=()=>askPhoto(name);
+  const top=make('h2','','Made by you');top.id='g-Made by you';
+  let group='Made by you';
+  grid.replaceChildren(top,add,...[...MINE[name],...r.list].flatMap(b=>{
     const el=make('button','pick');el.dataset.id=b.id;el.disabled=!canUse(b);
     el.append(picture(b),make('span','name',b.name),make('span','note'));
     el.onclick=()=>pick(b);
+    if(b.mine){
+      const own=make('div','own'),del=make('button','del','Delete');del.setAttribute('aria-label','Delete '+b.name);
+      del.onclick=()=>{if(del.classList.contains('sure'))return removeMine(name,b);del.classList.add('sure');del.textContent='Tap again to delete';setTimeout(()=>{del.classList.remove('sure');del.textContent='Delete'},3500)};
+      own.append(el,del);return[own];
+    }
     if(!b.group||b.group==group)return[el];
     group=b.group;
     const head=make('h2','',group);head.id='g-'+group;
@@ -577,7 +665,187 @@ function showLibrary(open){
   if(open){openRoom('');$('libBack').focus()}
   else{room='';$('libGrid').replaceChildren();$('libJump').replaceChildren();$('menuBtn').focus()}
 }
-const leave=()=>room?openRoom(''):showLibrary(false);
+const leave=()=>!$('maker').hidden?closeMaker():room?openRoom(''):showLibrary(false);
+
+// ---- Make your own: pictures stay on this device and are never uploaded ----
+const inApp=location.hostname=='solitaire.invalid',canPick=!inApp||/SolitaireApp\//.test(navigator.userAgent);
+const KIND={backs:{title:'Make a card back',word:'card back',most:24},scenes:{title:'Make a background',word:'background',most:12}};
+const jpeg=(c,q)=>new Promise((ok,no)=>c.toBlob(b=>b?b.arrayBuffer().then(ok,no):no(new Error('blank')),'image/jpeg',q));
+let art=null,artKind='';
+const sheet=$('maker'),view=$('makerView'),fingers=new Map();
+
+function askPhoto(kind){
+  if(!canPick)return say('This needs the newest version of the app. Install it again from the link you were sent, then try this again. Your game stays as it is.');
+  if(MINE[kind].length>=KIND[kind].most)return say('You have '+KIND[kind].most+' of your own here, which is the most it can hold. Delete one to make room.');
+  artKind=kind;const i=$('makerFile');i.accept=kind=='scenes'?'image/*,video/*':'image/*';i.value='';i.click();
+}
+function say(text){const h=$('libHint');h.textContent=text;h.classList.add('alert');h.scrollIntoView({block:'center'})}
+const CLIP=15;
+const event=(el,ok,bad='error',ms=15000)=>new Promise((y,n)=>{const t=setTimeout(()=>n(new Error('slow')),ms);el.addEventListener(ok,()=>{clearTimeout(t);y()},{once:true});el.addEventListener(bad,()=>{clearTimeout(t);n(new Error('bad'))},{once:true})});
+const reel=async url=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const ready=event(v,'loadeddata');v.src=url;v.load();await ready;return v};
+const seek=(v,t)=>{const done=event(v,'seeked');v.currentTime=t;return done};
+const dropArt=()=>{if(!art)return;art.off=true;for(const v of[art.v,art.v2])if(v){v.pause();v.removeAttribute('src');v.load()}if(art.url)URL.revokeObjectURL(art.url);art=null};
+async function openPicture(file){
+  const url=URL.createObjectURL(file),img=new Image();
+  try{
+    img.src=url;await img.decode();
+    const k=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    return{src:c,w:c.width,h:c.height};
+  }finally{URL.revokeObjectURL(url)}
+}
+async function openVideo(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const v=await reel(url);
+    if(!v.videoWidth)throw new Error('no picture');
+    if(!isFinite(v.duration)){await seek(v,1e7).catch(()=>{});await seek(v,0)}
+    const v2=await reel(url);
+    return{src:v,v,v2,url,file,w:v.videoWidth,h:v.videoHeight,start:0,long:v.duration};
+  }catch(e){URL.revokeObjectURL(url);throw e}
+}
+async function openPhoto(file){
+  if(!file)return;
+  const video=/^video\//.test(file.type)||/\.(mp4|mov|webm|m4v|3gp|mkv)$/i.test(file.name);
+  let next;
+  if(video&&artKind=='backs')return say('Card backs need a photo. Videos work in Backgrounds.');
+  if(sheet.hidden)$('libHint').textContent='Opening…';else $('makerNote').textContent='Opening…';
+  try{next=await(video?openVideo(file):openPicture(file))}
+  catch(e){
+    const t=video?'That video could not be opened here. Try a different one.':'That picture could not be opened. Try a JPG or PNG, or take a screenshot of it and use that.';
+    if(sheet.hidden)say(t);else $('makerNote').textContent=t;
+    return;
+  }
+  dropArt();art={...next,fx:.5,fy:.5,zoom:1,dim:artKind=='scenes'?.15:0};
+  const k=KIND[artKind];if(sheet.hidden)$('libHint').textContent=ROOMS[artKind].hint;
+  sheet.className=artKind;$('makerTitle').textContent=k.title;
+  $('makerNote').textContent=(video?'Drag the video to move it.':'Drag the picture to move it.')+' Pinch or use the slider to zoom.';
+  $('makerZoom').value=1;$('makerDim').value=art.dim;$('makerDimRow').hidden=artKind!='scenes';
+  $('makerStartRow').hidden=!video||art.long<=CLIP;$('makerStart').max=Math.max(0,art.long-CLIP||0);$('makerStart').value=0;startText();
+  if(sheet.hidden){$('makerName').value='My '+k.word+' '+(MINE[artKind].length+1);sheet.hidden=false;$('lib').inert=true;sheet.scrollTop=0}
+  lockMaker(false);sizeView();if(video)previewVideo(art);
+}
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function startText(){if(art&&art.v)$('makerStartText').textContent=clock(art.start)+' to '+clock(art.start+Math.min(CLIP,art.long-art.start))}
+function lockMaker(on){for(const i of['makerSave','makerOther','makerZoom','makerDim','makerStart'])$(i).disabled=on;sheet.classList.toggle('working',on)}
+function previewVideo(a){
+  a.v.play().catch(()=>{});
+  const tick=()=>{
+    if(a.off||art!=a||a.busy)return;
+    requestAnimationFrame(tick);
+    if(!a.v.seeking&&(a.v.ended||a.v.currentTime>=a.start+CLIP||a.v.currentTime<a.start-.3)){a.v.currentTime=a.start;a.v.play().catch(()=>{})}
+    if(a.v.readyState>1)drawView();
+  };
+  tick();
+}
+// Plays the chosen part once and records a small silent copy whose end melts into its start.
+async function recordClip(a,progress){
+  const type=['video/mp4;codecs=avc1.42E01F','video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!type)throw new Error('no recorder');
+  const len=Math.min(CLIP,a.long-a.start),F=len>=4?1:0,k=Math.min(1,1280/Math.max(a.w,a.h)),even=n=>Math.max(2,Math.round(n*k/2)*2),c=document.createElement('canvas');
+  c.width=even(a.w);c.height=even(a.h);
+  const g=c.getContext('2d',{alpha:false});
+  a.v.pause();await seek(a.v,a.start+F);if(F)await seek(a.v2,a.start);
+  g.drawImage(a.v,0,0,c.width,c.height);
+  const still=await jpeg(c,.82),rec=new MediaRecorder(c.captureStream(30),{mimeType:type,videoBitsPerSecond:5e6}),bits=[];
+  rec.ondataavailable=e=>e.data.size&&bits.push(e.data);
+  const stopped=event(rec,'stop','error',120000);
+  let lock;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+  try{
+    rec.start(500);await a.v.play();
+    await new Promise((ok,no)=>{
+      let melt=false,seen=performance.now(),was=-1;
+      const tick=()=>{
+        if(a.off)return no(new Error('cancelled'));
+        if(document.hidden)return no(new Error('hidden'));
+        const t=a.v.currentTime-a.start,now=performance.now();
+        if(t!=was){was=t;seen=now}else if(now-seen>6000)return no(new Error('stuck'));
+        if(a.v.ended||t>=len-.03)return ok();
+        g.globalAlpha=1;g.drawImage(a.v,0,0,c.width,c.height);
+        if(F&&t>len-F){if(!melt){melt=true;a.v2.play().catch(()=>{})}g.globalAlpha=Math.min(1,(t-len+F)/F);g.drawImage(a.v2,0,0,c.width,c.height)}
+        progress(Math.max(0,(t-F)/(len-F)));requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  }finally{if(rec.state!='inactive')rec.stop();a.v.pause();a.v2.pause();if(lock)lock.release().catch(()=>{})}
+  await stopped;
+  const blob=new Blob(bits,{type:type.split(';')[0]}),url=URL.createObjectURL(blob);
+  try{const t=await reel(url);if(!t.videoWidth)throw new Error('empty')}finally{URL.revokeObjectURL(url)}
+  return{still,w:c.width,h:c.height,film:{data:await blob.arrayBuffer(),mime:blob.type}};
+}
+function closeMaker(){sheet.hidden=true;$('lib').inert=false;dropArt();fingers.clear();view.width=view.height=1;$('libBack').focus({preventScroll:true})}
+function sizeView(){
+  if(!art)return;
+  const a=artKind=='backs'?5/7:innerWidth/innerHeight,W=Math.min(innerWidth-40,520),H=Math.max(200,innerHeight*(artKind=='scenes'?(art.v?.32:.4):.48)),w=Math.min(W,H*a),d=Math.min(devicePixelRatio||1,2);
+  view.style.width=w+'px';view.style.height=w/a+'px';view.width=Math.round(w*d);view.height=Math.round(w/a*d);drawView();
+}
+function drawView(){
+  if(!art)return;
+  const g=view.getContext('2d'),W=view.width,H=view.height,p=place(art.w,art.h,W,H,art);
+  art.fx=(W/2-p.x)/p.w;art.fy=(H/2-p.y)/p.h;
+  g.imageSmoothingQuality='high';g.drawImage(art.src,p.x,p.y,p.w,p.h);
+  if(artKind!='scenes')return;
+  g.fillStyle='rgba(0,0,0,'+art.dim+')';g.fillRect(0,0,W,H);
+  const s=getComputedStyle($('app')),cw=(parseFloat(s.getPropertyValue('--w'))||document.querySelector('.card').offsetWidth)*W/innerWidth,k=W/innerWidth;
+  for(const el of document.querySelectorAll('.card')){const r=el.getBoundingClientRect();if(!r.width)continue;g.fillStyle=el.classList.contains('down')?'rgba(38,58,96,.92)':'rgba(255,255,255,.92)';g.strokeStyle='rgba(20,30,50,.45)';g.lineWidth=1;g.beginPath();g.roundRect(r.left*k,r.top*k,r.width*k,r.height*k,cw*.08);g.fill();g.stroke()}
+}
+view.addEventListener('pointerdown',e=>{if(!art||art.busy)return;view.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY])});
+view.addEventListener('pointermove',e=>{
+  if(!art||!fingers.has(e.pointerId))return;
+  const old=[...fingers.values()].map(p=>[...p]),i=[...fingers.keys()].indexOf(e.pointerId);
+  fingers.set(e.pointerId,[e.clientX,e.clientY]);
+  const now=[...fingers.values()],n=Math.min(2,now.length),mid=l=>[0,1].map(j=>l.slice(0,n).reduce((s,p)=>s+p[j],0)/n);
+  if(i>1)return;
+  if(n==2){const gap=l=>Math.hypot(l[0][0]-l[1][0],l[0][1]-l[1][1])||1;art.zoom=Math.max(1,Math.min(5,art.zoom*gap(now)/gap(old)));$('makerZoom').value=art.zoom}
+  const a=mid(old),b=mid(now),d=view.width/view.clientWidth,p=place(art.w,art.h,view.width,view.height,art);
+  art.fx-=(b[0]-a[0])*d/p.w;art.fy-=(b[1]-a[1])*d/p.h;drawView();
+});
+for(const t of['pointerup','pointercancel'])view.addEventListener(t,e=>fingers.delete(e.pointerId));
+view.addEventListener('wheel',e=>{if(!art||art.busy)return;e.preventDefault();art.zoom=Math.max(1,Math.min(5,art.zoom*Math.exp(-e.deltaY*.0015)));$('makerZoom').value=art.zoom;drawView()},{passive:false});
+view.addEventListener('keydown',e=>{const k={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!art||!k)return;e.preventDefault();art.fx+=k[0]*.02/art.zoom;art.fy+=k[1]*.02/art.zoom;drawView()});
+$('makerZoom').oninput=e=>{if(art){art.zoom=+e.target.value;drawView()}};
+$('makerDim').oninput=e=>{if(art){art.dim=+e.target.value;drawView()}};
+$('makerStart').oninput=e=>{if(art&&art.v){art.start=+e.target.value;art.v.currentTime=art.start;startText()}};
+$('makerFile').onchange=e=>openPhoto(e.target.files[0]);
+$('makerOther').onclick=()=>{$('makerFile').value='';$('makerFile').click()};
+$('makerCancel').onclick=closeMaker;
+addEventListener('resize',sizeView);
+$('makerSave').onclick=async()=>{
+  if(!art)return;
+  const kind=artKind,a=art;lockMaker(true);a.busy=true;$('makerNote').textContent='Saving…';
+  try{
+    const rec={id:'mine-'+Date.now().toString(36),kind,name:$('makerName').value.trim().slice(0,30)||'My '+KIND[kind].word,made:Date.now()};
+    if(kind=='backs'){
+      const c=document.createElement('canvas');c.width=480;c.height=672;
+      const p=place(a.w,a.h,480,672,a),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(a.src,p.x,p.y,p.w,p.h);
+      rec.data=await jpeg(c,.88);
+    }else{
+      Object.assign(rec,{fx:a.fx,fy:a.fy,zoom:a.zoom,dim:a.dim});
+      if(a.v){
+        const m=await recordClip(a,u=>{$('makerNote').textContent='Making your background… '+Math.round(u*100)+'%. Keep this screen open.';drawView()});
+        Object.assign(rec,{video:true,data:m.still,w:m.w,h:m.h});
+        await slot('readwrite',s=>s.put(m.film,'film:'+rec.id));
+      }else Object.assign(rec,{data:await jpeg(a.src,.84),w:a.w,h:a.h});
+    }
+    await slot('readwrite',s=>s.put(rec,'mine:'+rec.id));
+    try{navigator.storage.persist().catch(()=>{})}catch(e){}
+    const{data,...info}=rec;MINE[kind].unshift({...info,mine:true,group:'Made by you'});
+    await ROOMS[kind].use(rec.id);
+    closeMaker();openRoom(kind);
+  }catch(e){
+    if(a.off||art!=a)return;
+    a.busy=false;lockMaker(false);if(a.v)previewVideo(a);
+    $('makerNote').textContent=!a.v||e.name=='QuotaExceededError'?'That could not be saved. The phone may be low on space.':e.message=='hidden'?'It stopped because the screen was closed or switched. Tap Save and use to try again.':'That video could not be turned into a background here. Try a different one, or a photo.';
+  }
+};
+async function removeMine(kind,b){
+  await slot('readwrite',s=>{s.delete('film:'+b.id);return s.delete('mine:'+b.id)}).catch(()=>{});
+  MINE[kind].splice(MINE[kind].indexOf(b),1);
+  if(ROOMS[kind].now()==b)await ROOMS[kind].use(ROOMS[kind].list[0].id);
+  openRoom(kind);
+}
+
 function showMenu(open){$('menuList').hidden=!open;$('menuBtn').setAttribute('aria-expanded',open)}
 $('menuBtn').onclick=()=>showMenu($('menuList').hidden);
 $('new').onclick=()=>{showMenu(false);deal()};
