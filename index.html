@@ -571,7 +571,7 @@ const BACKS=[
 ["Wildlife", "photo-wildlife-027", "Squirrel on the boat"],
 ["Wildlife", "photo-wildlife-028", "Curious squirrel"],
 ["Wildlife", "photo-wildlife-030", "Paw prints in snow"],
-["Wildlife", "photo-wildlife-033", "White peacock"]].map(([group,id,name,v])=>({group,id,name,file:'backs/'+id+(v?'-'+v:'')+'.webp'}))
+["Wildlife", "photo-wildlife-033", "White peacock"]].map(([group,id,name,v,pack])=>({group,id,name,pack,plain:id.startsWith('scene-'),file:'backs/'+id+(v?'-'+v:'')+'.webp'}))
 ];
 const SCENES=[
   {id:'reef',name:'Ocean reef'},
@@ -600,8 +600,8 @@ const TYPE=[["b", "Beaches and Coasts", "Beach", [["001", 900], ["003", 1068], [
 for(const t of TYPE)t.list=t.list.map(([n,h],i)=>({id:'scenery-'+t.key+n,name:t.one+' '+n,type:t,at:i,flat:true,w:1600,h,fx:.5,fy:.5,zoom:1,dim:0,file:'scenery/'+t.key+n+'.webp'}));
 SCENES.push(...TYPE.flatMap(t=>t.list));
 // Making and using your own pictures. The free game allows everything; the store edition replaces these answers (shop.js).
-const GATE={may:()=>true,offer(){},okToChange:async()=>true,isOpen:()=>false,close(){}};
-const canUse=b=>EVERYTHING_UNLOCKED||OWNED.has(b.id);
+const GATE={owns:()=>true,packBar:()=>null,packNote:()=>'',offerPack(){},may:()=>true,offer(){},okToChange:async()=>true,isOpen:()=>false,close(){}};
+const canUse=b=>(EVERYTHING_UNLOCKED||OWNED.has(b.id))&&(!b.pack||GATE.owns(b));
 const MINE={backs:[],scenes:[]};
 
 // One saved slot for the card back and one for the background. A new choice replaces the old one.
@@ -765,12 +765,13 @@ function notes(){
   for(const el of $('libGrid').querySelectorAll('.pick')){
     const b=[...MINE[room],...r.list].find(b=>b.id==el.dataset.id),on=b&&b==r.now();
     if(!b)continue;
-    el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);
-    el.querySelector('.note').textContent=!canUse(b)?'Locked':b.mine&&!GATE.may()?(on?'In use. Yours until you change it':'Locked. Tap to subscribe'):fetching==b.id?'Loading…':failed==b.id?'Could not load. Check the internet and tap again.':on?'In use':b.size?'Video, '+b.size:'Tap to use';
+    el.classList.toggle('on',on);el.classList.toggle('lock',!!b.pack&&!canUse(b));el.setAttribute('aria-pressed',on);
+    el.querySelector('.note').textContent=!canUse(b)?(b.pack?GATE.packNote(b):'Locked'):b.mine&&!GATE.may()?(on?'In use. Yours until you change it':'Locked. Tap to subscribe'):fetching==b.id?'Loading…':failed==b.id?'Could not load. Check the internet and tap again.':on?'In use':b.size?'Video, '+b.size:'Tap to use';
   }
 }
 async function pick(b){
   const r=ROOMS[room];
+  if(!canUse(b))return GATE.offerPack(b.pack);
   if(!GATE.may()&&b!=r.now()){
     if(b.mine)return GATE.offer(room,'To use one of your own again, you need the subscription.');
     if(r.now().mine&&!await GATE.okToChange(room,r.now()))return;
@@ -810,8 +811,8 @@ function openRoom(name,type=null){
   const top=make('h2','','Made by you');top.id='g-Made by you';
   let group='Made by you';
   grid.replaceChildren(top,add,...[...MINE[name],...r.list.filter(b=>!b.flat)].flatMap(b=>{
-    const el=make('button','pick');el.dataset.id=b.id;el.disabled=!canUse(b);
-    el.append(picture(b),make('span','name',b.name),make('span','note'));
+    const el=make('button','pick');el.dataset.id=b.id;el.disabled=!canUse(b)&&!b.pack;
+    el.append(picture(b),...(b.plain?[]:[make('span','name',b.name)]),make('span','note'));if(b.plain)el.setAttribute('aria-label',b.name+' card back');
     el.onclick=()=>pick(b);
     if(b.mine){
       const own=make('div','own'),del=make('button','del','Delete');del.setAttribute('aria-label','Delete '+b.name);
@@ -821,7 +822,8 @@ function openRoom(name,type=null){
     if(!b.group||b.group==group)return[el];
     group=b.group;
     const head=make('h2','',group);head.id='g-'+group;
-    return[head,el];
+    const bar=GATE.packBar(b);
+    return bar?[head,bar,el]:[head,el];
   }));
   if(name=='scenes'&&TYPE.length){
     const head=make('h2','','Pictures');head.id='g-Pictures';
@@ -1578,7 +1580,15 @@ LANDS.rainforest=w=>{
   w.add(H*1.013,g=>{blob(g,[[lx(0),ly(0),lr(0)],[lx(1),ly(1),lr(1)]],'#5a4030');const p=new Path2D;chain(p,[[lx(0),ly(0),lr(0)],[lx(1),ly(1),lr(1)]]);g.save();g.clip(p);for(let i=0;i<6;i++)line(g,'rgba(30,18,12,.35)',1.8*q,lx(0),ly(0)+(i*8-12)*q,lx(1),ly(1)+(i*6-10)*q);g.fillStyle='#6fae3f';for(let i=0;i<26;i++){const u=(i*.137)%1;oval(g,lx(u),top(u)+(i%3)*1.500*q,(12+i%5*4)*q,(3.500+i%3*2)*q)}g.fillStyle='rgba(20,12,20,.28)';g.fillRect(0,ly(.5)+10*q,W*.5,40*q);g.restore();g.fillStyle='#b08a62';oval(g,lx(1)+lr(1)*.55,ly(1),lr(1)*.62,lr(1)*.96);g.strokeStyle='#7d5a3d';g.lineWidth=1.4*q;for(const k of[.35,.68]){g.beginPath();g.ellipse(lx(1)+lr(1)*.55,ly(1),lr(1)*.62*k,lr(1)*.96*k,0,0,TAU);g.stroke()}
     for(const[u,s]of[[.16,1],[.2,.7],[.93,.8]]){const x=lx(u),y=top(u)+3*q;g.fillStyle='#f3e4cc';g.fillRect(x-2*s*q,y-11*s*q,4*s*q,12*s*q);g.fillStyle='#ff7043';g.beginPath();g.ellipse(x,y-10*s*q,10*s*q,8*s*q,0,Math.PI,TAU);g.fill();g.fillStyle='#ffe9cf';for(const k of[-4,1,5])oval(g,x+k*s*q,y-(13-Math.abs(k)*.4)*s*q,1.3*s*q,1.1*s*q)}});
   w.add(H*1.014,g=>{for(let i=0;i<11;i++){const u=((i/11+w.t*.022)%1),x=lx(.02+u*.95),y=top(.02+u*.95)+9*q+Math.sin(u*20)*2*q,s=1.25*q,k=Math.sin(w.t*14+i*2);g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle='#5a1f12';g.lineWidth=.9;for(const l of[-2,0,2]){g.beginPath();g.moveTo(l,0);g.lineTo(l+k*1.500*(l?1:-1),4);g.stroke()}g.fillStyle='#8a3018';oval(g,-4,-.500,3,2.300);oval(g,0,-.300,1.700,1.500);oval(g,3.600,-.600,2.100,1.900);g.save();g.translate(2,-6);g.rotate(k*.1-.2);g.fillStyle=i%4==3?'#ff8fb5':'#7fd04a';g.beginPath();g.moveTo(-6,3);g.quadraticCurveTo(-7,-8,3,-9);g.quadraticCurveTo(8,-3,3,4);g.fill();g.restore();g.restore()}});
-  w.add(H*1.0135,g=>{for(const[u,s,d,f,a]of[[.36,1.3,1,'iguana'],[.7,1.15,1,'macaw'],[.82,1.08,-1,'macaw',['#2f7fd8','#f6c12e','#1f5cb8']]]){g.save();g.translate(lx(u),top(u)+2*q);g.scale(s*d*q,s*q);CRITTER[f](g,{t:w.t+u*9,id:u*20},...(a||[]));g.restore()}});
+  // A branch growing up out of the log, with the iguana stretched out along it
+  const ix=lx(.36),iy=top(.36);
+  w.add(H*1.0125,g=>{g.save();g.translate(ix,iy);g.scale(q,q);
+    const limb=(d,k,c)=>{const p=new Path2D;chain(p,[[50,18,13*k],[47,-14,10*k],[43,-38,8.6*k],[30,-54,8*k],[8,-60,7.4*k],[-20,-62,6.8*k],[-48,-66,5.6*k],[-76,-76,3.6*k]].map(([x,y,r])=>[x+d,y+d,r]));chain(p,[[45,-34,6*k],[58,-62,4.4*k],[62,-88,2.6*k]].map(([x,y,r])=>[x+d,y+d,r]));chain(p,[[-50,-66,3.6*k],[-64,-52,2.2*k]].map(([x,y,r])=>[x+d,y+d,r]));g.fillStyle=c;g.fill(p);return p};
+    const p=limb(0,1,'#5a4030');g.save();g.clip(p);limb(-2.4,.5,'#74543d');line(g,'rgba(30,18,12,.3)',1.6,52,10,46,-30,30,-50);line(g,'rgba(30,18,12,.3)',1.4,8,-56,-20,-58,-50,-62);g.fillStyle='#6fae3f';for(const[x,y,a,b]of[[50,12,20,7],[36,-1,8,4],[22,-63,13,3],[-34,-70,14,3],[60,-74,5,3]])oval(g,x,y,a,b);g.restore();
+    const leaf=(x,y,r,l,c)=>{g.save();g.translate(x,y);g.rotate(r+Math.sin(w.t*1.1+x)*.05);g.fillStyle=c;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l*.5,-l*.36,l,0);g.quadraticCurveTo(l*.5,l*.36,0,0);g.fill();line(g,'rgba(215,245,150,.55)',1,2,0,l*.85,0);g.restore()};
+    for(const[x,y,r,l,i]of[[62,-88,-1.9,24,0],[62,-88,-.9,25,1],[60,-76,-.2,22,0],[57,-62,-2.7,18,1],[-76,-76,-2.7,24,0],[-74,-75,-1.7,22,1],[-64,-52,2.5,20,0],[-62,-54,1.5,18,1]])leaf(x,y,r,l,i?'#55b04f':'#3f9a45');g.restore()});
+  w.add(H*1.013,g=>{g.save();g.translate(ix-2*q,iy-66*q);g.rotate(.045);g.scale(1.3*q,1.3*q);CRITTER.iguana(g,{t:w.t+3.24,id:7.2});g.restore()});
+  w.add(H*1.0135,g=>{for(const[u,s,d,f,a]of[[.7,1.15,1,'macaw'],[.82,1.08,-1,'macaw',['#2f7fd8','#f6c12e','#1f5cb8']]]){g.save();g.translate(lx(u),top(u)+2*q);g.scale(s*d*q,s*q);CRITTER[f](g,{t:w.t+u*9,id:u*20},...(a||[]));g.restore()}});
   // Red-eyed tree frog on a big leaf reaching in from the right
   w.add(H*1.03,g=>{const s=Math.sin(w.t*.8)*.02,x=W*1.02,y=H*.735;g.save();g.translate(x,y);g.rotate(s);g.scale(1.25*q,1.25*q);line(g,'#3a7a35',5,0,14,-30,2,-60,6);g.fillStyle='#2f9a45';g.beginPath();g.moveTo(0,14);g.bezierCurveTo(-30,-14,-96,-10,-126,18);g.bezierCurveTo(-92,30,-30,34,0,14);g.fill();g.fillStyle='rgba(200,245,130,.3)';g.beginPath();g.moveTo(0,14);g.bezierCurveTo(-30,-14,-96,-10,-126,18);g.quadraticCurveTo(-60,8,0,14);g.fill();line(g,'#a9dc78',1.600,0,14,-60,8,-124,18);for(let i=0;i<6;i++)line(g,'rgba(190,235,130,.5)',1,-14-i*17,12-i*.3,-28-i*16,i%2?24:0);g.translate(-66,5);g.scale(-1.15,1.15);CRITTER.treefrog(g,{t:w.t,id:1});g.restore()});
 };
