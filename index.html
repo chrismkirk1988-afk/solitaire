@@ -229,7 +229,7 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 @keyframes dealin{from{opacity:0;translate:0 -26px}}
 .card.dealin{animation:dealin .17s ease-out var(--wait,0s) backwards}
 /* Music and sound */
-#music #musicNow{color:#f3d789;font-size:17px;margin:2px 0 10px}#musicNext{margin:0 0 14px}#musicNext[hidden]{display:none}
+#music #musicNow{color:#f3d789;font-size:17px;margin:2px 0 10px}#music{grid-template-columns:minmax(0,1fr)}#music #musicNow.line{white-space:nowrap;line-height:25px}#musicNext{margin:0 0 14px}#musicNext[hidden]{display:none}
 #musicList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px}#musicList h2{grid-column:1/-1;margin:12px 0 0;text-align:left;font:600 19px/1.2 Georgia,"Times New Roman",serif;color:#f3d789}#musicList button{display:flex;flex-direction:column;justify-content:center;line-height:1.3}#music #musicList button{text-align:left;padding:9px 13px}#musicList b{display:block;font-size:17px;font-weight:600}#musicList span{font-size:14px;color:#cfc3e6}#musicList span:empty{display:none}#music #musicList .on{border:2px solid #e9bf5a;background:rgba(233,191,90,.16)}
 #musicVol{display:grid;gap:8px;text-align:left;margin:0 0 16px}#musicVol input{width:100%;height:34px;margin:0;accent-color:#e9bf5a}#soundRow{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;text-align:left}#music #soundBtn{min-width:74px}
 @media(max-width:460px){#home .row{flex-wrap:wrap}#home .row button{flex:1 1 40%;max-width:none}}
@@ -1426,7 +1426,8 @@ addEventListener('visibilitychange',()=>{if(document.hidden)band.pause();else if
 addEventListener('pointerup',()=>{if(wanted&&tuneUrl&&band.paused&&!band.ended&&!document.hidden)band.play().catch(()=>{})});
 function musicText(){
   $('musicNow').textContent=style=='off'?'':trouble?'The music could not load. Check the internet, then pick a style again.':tune?'Playing: '+tune.name:wanted?'Getting the song ready\u2026':'Music starts when you open a game.';
-  $('musicNext').hidden=!tune||songs().length<2;
+  const now=$('musicNow');now.classList.toggle('line',!trouble);now.style.fontSize='';if(!trouble)for(let k=16;k>10&&now.scrollWidth>now.clientWidth;k--)now.style.fontSize=k+'px';
+  $('musicNext').hidden=!wanted||trouble||songs().length<2;
   for(const b of $('musicList').querySelectorAll('button')){const on=b.dataset.style==style;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
   $('soundBtn').textContent=soundOn?'On':'Off';$('soundBtn').setAttribute('aria-pressed',soundOn);
 }
