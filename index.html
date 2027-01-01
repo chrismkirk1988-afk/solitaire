@@ -166,17 +166,17 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 #felt.tight .card .tl i{font-size:.86em}#felt.tight .card .mid{font-size:calc(var(--w)*.56)}
 #felt .tag{position:absolute;z-index:500;transform:translate(-50%,0);white-space:nowrap;pointer-events:none;padding:3px 10px;border-radius:12px;background:rgba(4,24,44,.72);color:#fff;font-size:14px}
 #hush{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:45;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border:1px solid #e9bf5a;border-radius:14px;background:rgba(14,24,54,.94);color:#fff3d2;font-size:16px;text-align:center;pointer-events:none}
-:is(#how,#stats,#daily){position:fixed;inset:0;z-index:65;overflow-y:auto;display:grid;place-items:center;padding:16px;background:rgba(6,12,28,.72)}
-:is(#how,#stats,#daily) .box{width:min(100%,460px);padding:22px;border:1px solid #d3a03c;border-radius:18px;background:linear-gradient(#101d3c,#241a4a);color:#f8ecd0;font-size:16px;line-height:1.45;text-align:center}
-:is(#how,#stats,#daily) h1{margin:0 0 14px;font:600 26px/1.15 Georgia,"Times New Roman",serif;color:#f3d789}
-:is(#how,#stats,#daily){overflow:hidden}:is(#how,#stats,#daily) .box{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));padding:20px 0 16px}:is(#how,#stats,#daily) .box>h1{padding:0 20px;margin-bottom:10px}
-#howBody,.scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0;outline:0}:is(#how,#stats,#daily) .box>:is(#howClose,.end){align-self:center;flex:none;margin-top:12px}
-#howList{text-align:left}#howList section{margin:0 0 18px}#howList h2{margin:0 0 6px;font:600 19px/1.2 Georgia,"Times New Roman",serif;color:#f3d789}:is(#how,#stats,#daily) #howList p{margin:0;color:#f8ecd0}#howList ol,#howList ul{margin:0;padding-left:24px}#howList li{margin:7px 0}
+:is(#how,#stats,#daily,#music){position:fixed;inset:0;z-index:65;overflow-y:auto;display:grid;place-items:center;padding:16px;background:rgba(6,12,28,.72)}
+:is(#how,#stats,#daily,#music) .box{width:min(100%,460px);padding:22px;border:1px solid #d3a03c;border-radius:18px;background:linear-gradient(#101d3c,#241a4a);color:#f8ecd0;font-size:16px;line-height:1.45;text-align:center}
+:is(#how,#stats,#daily,#music) h1{margin:0 0 14px;font:600 26px/1.15 Georgia,"Times New Roman",serif;color:#f3d789}
+:is(#how,#stats,#daily,#music){overflow:hidden}:is(#how,#stats,#daily,#music) .box{display:flex;flex-direction:column;max-height:calc(100dvh - 32px - env(safe-area-inset-bottom,0px));padding:20px 0 16px}:is(#how,#stats,#daily,#music) .box>h1{padding:0 20px;margin-bottom:10px}
+#howBody,.scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 20px;min-height:0;outline:0}:is(#how,#stats,#daily,#music) .box>:is(#howClose,.end){align-self:center;flex:none;margin-top:12px}
+#howList{text-align:left}#howList section{margin:0 0 18px}#howList h2{margin:0 0 6px;font:600 19px/1.2 Georgia,"Times New Roman",serif;color:#f3d789}:is(#how,#stats,#daily,#music) #howList p{margin:0;color:#f8ecd0}#howList ol,#howList ul{margin:0;padding-left:24px}#howList li{margin:7px 0}
 #howPick{display:grid;gap:10px;margin:0 0 14px}
-:is(#how,#stats,#daily) button{min-height:46px;padding:8px 22px;border:1px solid #d3a03c;border-radius:12px;background:rgba(10,20,40,.6);color:#f8ecd0;font:inherit}
+:is(#how,#stats,#daily,#music) button{min-height:46px;padding:8px 22px;border:1px solid #d3a03c;border-radius:12px;background:rgba(10,20,40,.6);color:#f8ecd0;font:inherit}
 #howPick b{display:block;font-size:18px}#howPick span{font-size:14px;color:#cfc3e6}#howPick .on{border:2px solid #e9bf5a;background:rgba(233,191,90,.16)}
-:is(#how,#stats,#daily) :is(#howClose,.end,#dayPlay){background:#e9bf5a;color:#1d1430;font-weight:600}:is(#how,#stats,#daily) p{margin:0 0 12px;color:#ffd0a8}:is(#how,#stats,#daily) p:empty{display:none}
-:is(#how,#stats,#daily) button:focus-visible{outline:3px solid #ffd873;outline-offset:2px}
+:is(#how,#stats,#daily,#music) :is(#howClose,.end,#dayPlay){background:#e9bf5a;color:#1d1430;font-weight:600}:is(#how,#stats,#daily,#music) p{margin:0 0 12px;color:#ffd0a8}:is(#how,#stats,#daily,#music) p:empty{display:none}
+:is(#how,#stats,#daily,#music) button:focus-visible{outline:3px solid #ffd873;outline-offset:2px}
 @media(min-width:700px){#home .in{width:min(100%,900px)}#homeGames{grid-template-columns:1fr 1fr}.game{min-height:112px;padding-top:8px;padding-bottom:8px}#homeGames{gap:12px}}
 @media(max-width:460px){.game .go{grid-column:auto;padding:12px 14px}.game{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;min-height:104px;padding:10px 12px}.game .fan{--w:42px;width:86px;height:72px}.game .fan .card:nth-child(1){left:8px}.game .fan .card:nth-child(2){left:21px}.game .fan .card:nth-child(3){left:34px}.game .name{font-size:22px}.game .about{font-size:14px;line-height:1.25}.game .note{font-size:13px}#homeGames{gap:10px}#home .ask{margin:6px 0 16px}}
 #felt .card.sel{outline:4px solid #ffc53d;outline-offset:-1px}
@@ -225,6 +225,15 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
 #felt .ask2.suits .btns{display:grid;grid-template-columns:1fr 1fr}#felt .ask2.wide{width:min(calc(100% - 16px),460px)}#felt .ask2.wide th{font-size:15px;color:#f8ecd0}#felt .ask2.wide tr:first-child th{color:#f3d789}
 #felt .ask2 .show1{position:relative;width:var(--w);height:calc(var(--w)*1.4);margin:10px auto 2px}#felt .ask2 .show1 .card{transition:none;will-change:auto;position:absolute;left:0;top:0}
 #felt.short .ask2{padding:8px 14px}#felt.short .ask2 .show1{display:none}#felt.short .ask2 .btns{margin-top:7px}#felt.short .ask2 table{margin-top:4px}#felt.short .ask2 th,#felt.short .ask2 td{padding:2px 9px}#felt.short .ask2 button{min-height:38px}
+/* Cards coming down one at a time at the start of a game */
+@keyframes dealin{from{opacity:0;translate:0 -26px}}
+.card.dealin{animation:dealin .17s ease-out var(--wait,0s) backwards}
+/* Music and sound */
+#music #musicNow{color:#f3d789;font-size:17px;margin:2px 0 10px}#musicNext{margin:0 0 14px}#musicNext[hidden]{display:none}
+#musicList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 18px}#musicList h2{grid-column:1/-1;margin:12px 0 0;text-align:left;font:600 19px/1.2 Georgia,"Times New Roman",serif;color:#f3d789}#musicList button{display:flex;flex-direction:column;justify-content:center;line-height:1.3}#music #musicList button{text-align:left;padding:9px 13px}#musicList b{display:block;font-size:17px;font-weight:600}#musicList span{font-size:14px;color:#cfc3e6}#musicList span:empty{display:none}#music #musicList .on{border:2px solid #e9bf5a;background:rgba(233,191,90,.16)}
+#musicVol{display:grid;gap:8px;text-align:left;margin:0 0 16px}#musicVol input{width:100%;height:34px;margin:0;accent-color:#e9bf5a}#soundRow{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;text-align:left}#music #soundBtn{min-width:74px}
+@media(max-width:460px){#home .row{flex-wrap:wrap}#home .row button{flex:1 1 40%;max-width:none}}
+#music .fine{font-size:13px;opacity:.75;margin:18px 0 6px}
 .card.sel{outline:3px solid var(--sel);outline-offset:-1px;z-index:5}
 #win{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#fff;font-size:28px;z-index:50}
 #win button{background:var(--sel);color:#222;border:0;border-radius:10px;padding:12px 22px;font-size:18px}
@@ -248,6 +257,7 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
         <button id="restart">Start over</button>
         <button id="types">Game type</button>
         <button id="howBtn">How to play</button>
+        <button id="musicBtn">Music and sound</button>
         <button id="library">Library</button>
         <button id="toHome">Main menu</button>
       </div>
@@ -263,7 +273,7 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
     <h1>Card Game Retreat</h1>
     <div id="homeJump"><button id="goSolo">Solitaire</button><button id="goMany">Against the computer</button></div>
     <div id="homeGames"></div>
-    <div class="row"><button id="homeLibrary">Library</button><button id="homeStats">Stats</button></div>
+    <div class="row"><button id="homeLibrary">Library</button><button id="homeStats">Stats</button><button id="homeMusic">Music</button></div>
   </div>
 </main>
 <div id="lib" role="dialog" aria-modal="true" aria-labelledby="libTitle" hidden>
@@ -313,6 +323,20 @@ html,body{margin:0;min-height:100%;background:#0d4468;font-family:system-ui,-app
       <button id="statsReset">Reset win stats</button>
     </div>
     <button id="statsClose" class="end">Close</button>
+  </div>
+</div>
+<div id="music" role="dialog" aria-modal="true" aria-labelledby="musicTitle" hidden>
+  <div class="box">
+    <h1 id="musicTitle">Music and sound</h1>
+    <div id="musicBody" class="scroll" tabindex="-1">
+      <p id="musicNow" role="status"></p>
+      <button id="musicNext">Next song</button>
+      <label id="musicVol">Music volume<input id="musicLoud" type="range" min="0" max="100" step="5"></label>
+      <div id="soundRow"><span id="soundLabel">Card sounds</span><button id="soundBtn" aria-labelledby="soundLabel soundBtn">On</button></div>
+      <div id="musicList"></div>
+      <p class="fine">Electric piano sounds: jRhodes3d by Jeff Learman, used under CC BY 3.0.</p>
+    </div>
+    <button id="musicClose" class="end">Done</button>
   </div>
 </div>
 <div id="daily" role="dialog" aria-modal="true" aria-labelledby="dailyTitle" hidden>
@@ -529,7 +553,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&playing.id
 
 function start(n,ty=type,again){
   clearInterval(timer);busy=false;seed=n;S=layout(n,ty);if(!again)touched=counted=false;hist=[];secs=0;ticking=wonOnce=false;
-  $('win').style.display='none';render();
+  $('win').style.display='none';render();if(playing)dealIn(!again);
 }
 function deal(){
   if(touched&&!counted&&S&&!daily)record(rulesOf(S).vegas?'vegas':'solitaire',false);
@@ -608,7 +632,7 @@ function dayWin(){if(!daily)return;$('winText').textContent='Daily challenge don
 
 function onStock(){
   if(busy||!canDraw(S))return;
-  snap();drawStep(S);render();
+  snap();sfx(S.stock.length?'flip':'slide');drawStep(S);render();
 }
 function anyMove(t,c,i){
   if(t!='t'||!S.tab[c][i].u)return null;
@@ -623,7 +647,7 @@ function onCard(t,c=0,i=0,f=0,el=null){
     if(el&&el.src&&el.animate)el.animate([0,-5,5,-3,0].map(x=>({transform:`translateX(${x}px)`})),220);
     return;
   }
-  snap();applyPlan(S,p,t,c,i,f);render();
+  snap();applyPlan(S,p,t,c,i,f);sfx('place');render();
 }
 
 let drag=null,dragged=false;
@@ -668,7 +692,7 @@ function endDrag(e,ok){
   const p=ok&&!busy&&d.els[0].isConnected?dropTarget(d):null;
   if(p){
     snap();
-    applyPlan(S,p,d.t,d.k,d.i,d.k);render();
+    applyPlan(S,p,d.t,d.k,d.i,d.k);sfx('place');render();
   }else d.els.forEach(n=>{
     n.style.transition='transform .18s ease-out';n.style.transform='';
     setTimeout(()=>{n.style.transition='';n.classList.remove('held')},190);
@@ -684,11 +708,12 @@ $('done').onclick=()=>{
   snap();busy=true;render();
   timer=setInterval(()=>{
     if(!finishStep(S,run)||isWon(S)){clearInterval(timer);busy=false}
+    sfx('place',0,.7);
     render();
   },110);
 };
 const klondike=()=>!playing||!playing.table;
-$('undo').onclick=()=>{if(!klondike()){if(!tool&&past.length){T=JSON.parse(past.pop());$('win').style.display='none';keepGame();paint()}return}if(!busy&&hist.length){S=openS(hist.pop());render()}};
+$('undo').onclick=()=>{if(!klondike()){if(!tool&&past.length){T=JSON.parse(past.pop());sfx('slide');$('win').style.display='none';keepGame();paint()}return}if(!busy&&hist.length){S=openS(hist.pop());sfx('slide');render()}};
 // ---- Library: pictures and videos live online, the phone keeps only the chosen ones ----
 // While EVERYTHING_UNLOCKED is true, every choice can be used by everyone.
 // For a store version: set it to false and add the ids a player owns to OWNED.
@@ -1064,7 +1089,7 @@ function showLibrary(open){
   else{room='';$('libGrid').replaceChildren();$('libJump').replaceChildren();if(atHome()){drawHome();$('homeLibrary').focus()}else $('menuBtn').focus()}
 }
 function backToTypes(){const k=kindOf.key;openRoom('scenes');const el=$('libGrid').querySelector('[data-type="'+k+'"]');el.scrollIntoView({block:'center'});el.focus({preventScroll:true})}
-const leave=()=>GATE.isOpen()?GATE.close():!$('rules').hidden?showRules(false):!$('how').hidden?showHow(false):!$('stats').hidden?showStats(false):!$('daily').hidden?showDaily(false):!$('maker').hidden?closeMaker():kindOf?backToTypes():room?openRoom(''):!$('lib').hasAttribute('hidden')?showLibrary(false):!$('menuList').hidden?showMenu(false):goHome();
+const leave=()=>GATE.isOpen()?GATE.close():!$('rules').hidden?showRules(false):!$('how').hidden?showHow(false):!$('stats').hidden?showStats(false):!$('music').hidden?showMusic(false):!$('daily').hidden?showDaily(false):!$('maker').hidden?closeMaker():kindOf?backToTypes():room?openRoom(''):!$('lib').hasAttribute('hidden')?showLibrary(false):!$('menuList').hidden?showMenu(false):goHome();
 
 // ---- Make your own: pictures stay on this device and are never uploaded ----
 const inApp=location.hostname=='solitaire.invalid',canPick=!inApp||/SolitaireApp\//.test(navigator.userAgent);
@@ -1251,7 +1276,7 @@ async function removeMine(kind,b){
 function showMenu(open){$('menuList').hidden=!open;$('menuBtn').setAttribute('aria-expanded',open)}
 $('menuBtn').onclick=()=>showMenu($('menuList').hidden);
 $('new').onclick=()=>{showMenu(false);klondike()?deal():freshTable()};
-$('restart').onclick=()=>{showMenu(false);if(!klondike()){if(past.length){T=JSON.parse(past[0]);past=[];$('win').style.display='none';clearInterval(tool);tool=0;keepGame();paint()}return}if(!daily){purse.live=0;keepPurse()}start(seed,S.type,true)};
+$('restart').onclick=()=>{showMenu(false);if(!klondike()){if(past.length){T=JSON.parse(past[0]);past=[];$('win').style.display='none';clearInterval(tool);tool=0;keepGame();paint();dealIn(false)}return}if(!daily){purse.live=0;keepPurse()}start(seed,S.type,true)};
 // Game type sheet
 function fillRules(){
   const v=TYPES[type].vegas;
@@ -1272,7 +1297,7 @@ function rulesNote(){
 }
 // The app's Back button and update check ask whether the Library is hidden. Answer for the other sheets too, and for a game
 // being played, where Back goes to the main menu. On the main menu itself there is nothing to close.
-Object.defineProperty($('lib'),'hidden',{get(){return this.hasAttribute('hidden')&&$('rules').hidden&&$('how').hidden&&$('stats').hidden&&$('daily').hidden&&!GATE.isOpen()&&atHome()},set(v){this.toggleAttribute('hidden',v)}});
+Object.defineProperty($('lib'),'hidden',{get(){return this.hasAttribute('hidden')&&$('rules').hidden&&$('how').hidden&&$('stats').hidden&&$('daily').hidden&&$('music').hidden&&!GATE.isOpen()&&atHome()},set(v){this.toggleAttribute('hidden',v)}});
 function showRules(open){$('rules').hidden=!open;$('app').inert=open;if(open){fillRules();$('rulesPlay').focus()}else $('menuBtn').focus()}
 $('types').onclick=()=>{showMenu(false);klondike()?showRules(true):showHow(true,true)};
 $('rules').addEventListener('change',rulesNote);
@@ -1287,6 +1312,7 @@ document.addEventListener('keydown',e=>{
   if(!$('rules').hidden)showRules(false);
   else if(!$('how').hidden)showHow(false);
   else if(!$('stats').hidden)showStats(false);
+  else if(!$('music').hidden)showMusic(false);
   else if(!$('daily').hidden)showDaily(false);
   else if(!$('menuList').hidden){showMenu(false);$('menuBtn').focus()}
   else if(GATE.isOpen()||!$('lib').hasAttribute('hidden'))leave();
@@ -1296,6 +1322,133 @@ let rt;
 window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(atHome())return;klondike()?render():paint()},80)});
 
 const FC_SEEDS=[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,477,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,550,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583,584,585,586,587,588,589,590,591,592,593,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624,625,626,627,628,629,630,631,632,633,634,635,636,637,638,639,640,641,642,643,644,645,647,648,649,650,651,652,653,654,655,656,657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,673,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,692,693,694,695,696,697,698,699,700,701,702,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,770,771,772,773,774,775,776,777,778,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,796,797,798,799,800,801,802,803,804,805,806,807,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822,823,824,825,826,827,828,829,830,832,833,834,835,836,837,838,839,840,841,842,843,844,845,846,847,848,849,850,851,852,853,854,855,856,857,858,859,860,861,862,863,864,865,866,867,868,869,870,871,872,873,874,875,876,877,878,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895,896,897,898,899,900,901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,918,919,920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,947,948,949,950,951,952,953,954,955,956,958,959,960,961,962,963,964,965,966,967,968,969,970,971,972,973,974,975,976,977,978,979,980,981,982,983,984,985,986,987,988,989,990,991,992,993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012],PY_SEEDS=[1,3,6,8,12,13,14,15,16,19,20,21,27,28,29,33,34,35,36,37,39,41,42,43,47,48,51,52,53,54,55,56,59,61,62,64,67,69,70,71,72,73,74,76,77,78,79,81,82,83,84,86,87,89,91,92,93,94,100,101,102,103,104,106,108,110,114,116,117,124,125,131,132,133,134,135,138,139,140,141,142,143,144,145,147,148,149,150,151,152,154,155,156,160,161,162,164,168,169,170,171,172,174,176,177,180,183,187,189,191,194,195,196,197,198,199,201,203,208,209,211,213,215,216,217,218,219,221,222,223,225,227,228,229,230,232,233,234,237,240,242,243,244,245,246,248,249,251,252,253,254,255,256,257,258,259,261,262,263,265,266,267,268,270,271,272,273,275,276,277,278,281,282,283,284,286,287,289,290,291,292,293,294,296,298,299,301,303,305,306,307,309,313,318,319,320,321,324,329,330,331,332,335,336,337,340,341,342,343,344,345,346,347,348,349,350,352,354,355,357,359,360,361,362,363,365,368,369,370,373,374,375,377,378,380,383,384,385,386,390,391,393,394,397,398,400,401,403,405,406,407,409,411,412,416,417,419,420,421,422,424,425,426,427,429,430,432,436,437,438,440,444,445,446,448,449,450,451,452,453,454,458,459,460,462,463,464,465,466,467,468,469,471,473,475,477,479,480,482,484,485,486,490,493,494,495,497,499,502,503,504,505,507,508,510,511,512,513,514,517,518,522,525,528,532,534,535,539,540,541,542,544,545,548,549,551,552,553,554,555,556,561,564,565,566,567,568,569,571,572,573,574,575,576,577,578,579,580,582,583,587,588,592,595,596,597,598,600,605,607,608,610,612,614,615,616,617,618,620,621,622,623,624,626,628,630,633,634,635,636,637,638,639,641,642,643,644,646,650,651,655,656,657,659,661,662,663,664,665,666,667,668,669,672,673,676,677,682,685,686,688,690,692,694,697,699,700,701,703,708,709,710,711,712,713,714,715,717,721,722,724,725,726,727,728,729,730,731,732,733,734,735,736,737,740,741,742,743,744,745,746,749,751,753,754,757,759,760,762,763,765,766,767,768,772,774,777,778,780,782,783,784,785,787,788,793,794,795,797,801,802,804,805,807,809,811,812,813,814,815,816,817,820,822,827,828,830,831,832,835,836,838,839,840,841,842,843,844,845,846,849,850,851,852,853,854,855,856,857,858,859,860,862,863,864,865,866,868,869,870,872,873,876,877,879,882,883,885,886,888,890,893,895,896,898,899,901,902,903,904,905,906,907,910,911,912,913,915,919,920,922,923,925,926,927,928,929,930,932,935,936,937,939,940,941,942,944,945,946,949,950,953,954,956,958,959,960,961,963,964],TP_SEEDS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,140,141,142,143,145,146,147,148,149,150,151,152,153,154,155,157,159,160,161,162,163,164,165,166,167,168,169,170,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,310,311,312,313,314,315,316,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,339,340,341,342,343,344,345,346,347,348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470,471,472,473,474,475,476,478,479,480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,495,496,497,498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549,551,552,553,554,555,556,557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583,584,585,586,587,588,589,590,591,592,593,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624,625,626,627,628,629,630,632,633,634,635,636,637,638,639,640,641,642,643,644,645,646,647,648,650,651,652,653,654,655,656,657,658,659,660,661,662,663,664,665,666,667,668,669,670,671,672,673,674,675,676,677,678,679,680,682,683,684,685,686,687,688,689,690,692,693,694,695,696,697,698,699,700,701,703,704,705,706,707,708,709,710,711,712,713,714,715,716,717,718,719,720,721,722,723,724,725,726,727,728,729,730,731,732,733,734,735,736,737,738,739,740,741,742,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,758,759,760,761,762,763,764,765,766,767,768,769,770,771,772,773,774,775,776,777,778,779,780,781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,797,798,799,800,801,802,803,804,805,806,808,809,810,811,812,813,814,815,816,817,818,819,820,821,822,823,825,826,827,828,829,830,831,832,833,834,835,836,837,838,839,840,841,842,843,844,845,846,847,848,849,850,851,852,853,854,855,856,857,858,859,860,861,862,863,864,865,866,867,868,869,870,871,872,873,874,875,876,877,878,879,880,881,882,883,884,885,887,888,889,890,891,892,893,894,895,896,897,898,899,900,901,902,903,904,905,906,907,908,909,910,911,912,914,915,916,917,918,920,921,922,923,924,925,926,927,928,929,930,931,932,933,934,935,936,937,938,939,940,941,942,943,944,945,946,948,949,950,951,952,953,954,955,956,957,958,959,960,961,962,963,964,965,966,967,968,969,970,971,972,973,974,975,976,977,978,979,980,981,982,983,984,985,986,987,988,989,990,991,992,993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027],SP_SEEDS=[5,6,7,10,1000,1004,1006,1008,1012,1014,1018,1026,1038,1042,1044,1046,1056,1060,1074,1080,1082,1084,1086,1088,1092,1096,1098,1100,1104,1112,1114,1118,1134,1138,1140,1144,1146,1148,1150,1158,1164,1170,1180,1182,1188,1190,1192,1194,1196,1200,1202,1204,1218,1220,1226,1234,1236,1246,1252,1254,1260,1264,1266,1268,1270,1292,1294,1296,1302,1312,1316,1326,1328,1330,1342,1344,1350,1358,1364,1366,1368,1370,1374,1384,1386,1388,1390,1396,1400,1408,1420,1422,1428,1436,1446,1450,1458,1464,1468,1476,1478,1486,1490,1494,1496,1498,1510,1518,1520],GO_SEEDS=[1,10,12,16,21,27,29,31,32,35,44,46,47,49,52,58,60,61,63,65,73,75,86,90,93,96,98,100,114,115,118,120,123,124,125,128,129,132,133,137,146,150,155,157,159,166,168,173,178,183,184,198,202,205,207,210,212,214,215,218,232,233,234,236,238,242,243,244,247,249,266,267,271,275,276,277,278,284,285,291,292,298,300,301,302,309,312,316,318,321,323,324,327,328,329,332,333,335,337,338,342,347,348,349,350,352,354,356,357,359,361,362,364,365,366,371,379,382,384,387,388,396,403,412,422,423,424,425,427,430,431,440,442,444,447,449,458,461,462,465,471,472,474,477,480,482,483,487,491,493,495,496,500,507,520,521,522,526,536,537,539,542,545,546,547,549,553,556,557,562,565,568,575,579,581,591,592,596,597,599,601,607,608,609,611,615,617,619,623,629,631,632,634,637,638,641,643,647,655,656,659,660,661,664,666,668,671,672,673,674,675,680,681,685,689,695,699,700,703,709,710,712,713,714,718,728,737,738,741,743,745,748,753,755,757,761,762,766,770,773,774,775,779,782,784,787,788,791,793,795,798,799,808,811,814,815,817,821,823,824,828,832,833,835,837,843,844,849,850,851,854,857,858,859,863,864,866,867,868,869,872,873,874,876,884,888,891,892,894,897,898,903,908,910,911,918,919,920,925,929,930,934,935,938,943,944,949,951,952,961,962,964,965,969,970,971,977,978,980,981,982,989,990,991,992,993,996,997,999,1001,1003,1004,1009,1010,1011,1015,1018,1029,1030,1032,1035,1040,1048,1053,1060,1067,1070,1075,1076,1078,1081,1083,1089,1090,1091,1096,1097,1101,1111,1117,1118,1121,1122,1126,1128,1136,1142,1143,1144,1150,1152,1153,1168,1169,1170,1173,1175,1176,1177,1181,1184,1187,1189,1196,1198,1201,1209,1214,1215,1220,1225,1226,1227,1228,1229,1230,1234,1238,1244,1245,1249,1252,1255,1263,1264,1267,1276,1280,1283,1286,1289,1291,1292,1293,1294,1302,1303,1305,1311,1313,1314,1320,1321,1323,1325,1328,1329,1336,1346,1349,1357,1364,1365,1366,1367,1371,1374,1377,1378,1381,1383,1387,1390,1391,1393,1394,1396,1399,1402,1404,1411,1412,1421,1422,1423,1424,1428,1429,1431,1434,1437,1445,1447,1452,1454,1457,1463,1465,1466,1467,1468,1473,1474,1477,1478,1484,1485,1493,1494,1495,1497,1505,1507,1509,1510,1511,1512,1519,1520,1521,1522,1525,1527,1531,1534,1537,1550,1554,1556,1557,1560,1561,1562,1563,1565,1568,1571,1572,1574,1577,1578,1590,1591,1593,1596,1599,1600,1602,1604,1605,1608,1611,1612,1613,1616,1621,1622,1625,1627,1632,1634,1635,1638,1639,1641,1642,1643,1657,1661,1665,1673,1679,1681,1683,1686,1687,1690,1691,1696,1702,1704,1710,1712,1714,1721,1723,1736,1740,1742,1748,1749,1750,1751,1753,1754,1760,1761,1766,1767,1769,1780,1785,1786,1790,1793,1795,1806,1809,1811,1817,1820,1824,1825,1826,1827,1828,1831,1835,1836,1842,1844,1846,1856,1860,1865,1869,1873,1874,1876,1877,1887,1890,1901,1910,1918,1919,1920,1921,1922,1923,1925,1927,1931,1932,1935,1939,1940,1942,1946,1949,1952,1957,1962,1976,1977,1979,1982,1984,1990,1991,1992,1994,1996,2005,2006,2009,2014,2017,2018,2019,2022,2023,2029,2033,2037,2039,2044,2045,2048,2050,2051,2053,2054,2058,2060,2062,2080,2083,2085,2086,2087,2089,2091,2093,2094,2096,2108,2109,2112,2113,2118,2121,2123,2127,2142,2147,2148,2155,2156,2159,2165,2168,2169,2175,2178,2185,2191,2195,2198,2203,2206,2210,2211,2213,2214,2218,2220,2221,2227,2232,2241,2245,2247,2248,2251,2252,2254,2259,2262,2263,2266,2267,2268,2272,2273,2276,2277,2279,2280,2283,2285,2291,2292,2293,2294,2295,2296,2304,2305,2310,2317,2328,2329,2333,2335,2338,2340,2344,2348,2352,2358,2363,2364,2366,2367,2373,2379,2380,2382,2383,2385,2386,2390,2393,2397,2400,2401,2403,2411,2415,2416,2419,2420,2422,2423,2424,2425,2426,2430,2435,2438,2440,2442,2446,2448,2449,2451,2452,2456,2458,2459,2466,2470,2472,2473,2485,2489,2491,2505,2507,2508,2509,2514,2516,2518,2520,2527,2529,2532,2533,2539,2544,2545,2546,2551,2554,2555,2557,2558,2561,2563,2565,2566,2570,2571,2583,2584,2587,2588,2591,2592,2593,2594,2595,2596,2598,2600,2603,2605,2610,2611,2614,2618,2623,2624,2626,2631,2637,2641,2642,2646,2647,2650,2655,2656,2657,2658,2664,2673,2674,2677,2678,2679,2680,2681,2682,2686,2688,2691,2694,2702,2703,2705,2706,2708,2711,2713,2714,2716,2718,2722,2724,2725,2735,2737,2738,2748,2755,2757,2768,2769,2770,2771,2777,2779,2781,2783,2784,2787,2788,2790,2791,2793,2796,2798,2799,2801,2805,2806,2809,2812,2814,2815,2820,2821,2825,2826,2834,2836,2837,2838,2839,2840,2845,2846,2847,2853,2859,2861,2862,2865,2871,2878,2880,2881,2883,2884,2888,2891,2897,2899,2900,2903,2906,2907,2910,2911,2913,2915,2926,2930,2934,2936,2938,2945,2947,2957,2958,2959,2971,2977,2978,2979,2982,2983,2986,2987,2989,2991,2993,2996,2998,3004,3005,3006,3007,3008,3009,3013,3017,3018,3020,3022,3026,3028,3029,3032,3033,3037,3039,3040,3046,3050,3057,3064,3067,3071,3072,3073,3081,3084,3085,3092,3094,3099,3104,3113,3114,3117,3118],YU_SEEDS=[2,3,4,7,10,14,15,16,21,23,25,28,32,35,37,39,41,43,47,48,50,52,53,54,55,56,58,59,60,63,64,66,67,68,69,71,73,75,77,79,83,86,87,89,91,92,93,94,96,97,100,107,108,110,111,112,119,120,125,126,130,131,133,134,136,138,139,142,143,145,148,153,154,155,156,157,158,162,163,168,171,178,179,180,182,183,185,186,189,191,192,193,195,196,198,202,203,205,207,208,209,210,212,213,215,216,218,219,223,224,225,228,231,233,235,237,238,239,240,243,244,245,247,249,250,251,252,254,256,257,259,261,262,263,268,271,273,274,277,278,280,281,282,283,287,290,294,295,297,299,300,302,305,306,309,315,316,320,321,323,327,328,329,331,332,333,334,337,343,345,346,349,350,351,352,354,355,356,357,358,359,360,361,362,363,364,367,368,371,373,374,375,376,377,378,379,383,386,387,390,393,395,396,397,399,400,401,404,405,406,408,413,414,415,421,422,423,424,426,430,433,436,437,439,440,441,443,446,447,449,450,451,453,454,457,460,461,463,464,468,472,473,474,476,477,479,482,484,486,487,488,489,492,495,497,498,499,501,502,504,505,507,513,515,516,517,518,519,520,521,524,525,526,527,528,532,534,535,537,538,539,540,545,547,554,555,556,557,558,559,563,564,565,567,574,575,578,579,580,581,582,584,589,590,591,592,594,596,597,598,599,602,603,606,610,611,612,616,619,620,622,623,624,626,628,629,630,631,632,634,640,644,650,652,655,657,659,661,662,664,665,667,670,672,674,676,679,685,686,691,692,696,697,699,703,704,705,707,708,711,712,713,715,716,717,721,722,723,724,728,729,730,731,733,737,738,739,740,741,743,744,747,749,751,752,755,757,759,760,761,763,767,768,769,770,775,776,777,778,779,780,782,784,788,789,790,791,792,793,795,796,797,798,800,801,805,806,812,814,816,818,820,821,823,824,825,826,831,833,834,837,838,840,844,845,846,847,848,849,851,852,853,856,857,858,859,861,862,863,864,867,870,874,877,878,880,881,882,885,886,889,892,893,895,896,898,899,903,904,905,908,913,918,921,926,927,928,929,932,933,934,944,954,955,956,957,960,961,962,963,964,967,972,974,975,976,980,982,983,987,992,993,995,999,1000,1002,1003,1004,1005,1006,1007,1008,1010,1012,1015,1016,1022,1024,1029,1031,1032,1033,1034,1035,1039,1043,1045,1048,1049,1052,1053,1055,1056,1057,1062,1063,1065,1066,1076,1081,1082,1084,1086,1087,1092,1093,1097,1102,1103,1105,1114,1115,1117,1118,1122,1124,1125,1129,1130,1133,1139,1143,1146,1147,1149,1152,1153,1154,1156,1160,1166,1171,1174,1178,1179,1180,1181,1182,1185,1188,1189,1190,1191,1193,1197,1198,1204,1209,1210,1213,1215,1216,1219,1224,1226,1229,1230,1231,1234,1235],CA_SEEDS=[1,3,4,5,7,8,9,10,12,15,16,18,20,21,23,24,29,30,31,33,34,35,36,40,41,42,43,44,45,46,49,50,51,53,56,57,60,61,65,68,69,71,72,73,74,76,77,79,80,81,82,85,86,87,88,89,90,91,94,98,99,105,107,109,111,115,120,121,122,123,124,126,127,129,131,134,135,137,139,145,146,147,149,151,152,153,155,156,157,159,161,163,164,169,170,172,178,184,188,190,191,192,195,197,200,209,210,211,215,220,222,223,226,228,233,238,239,241,246,249,250,251,254,255,256,260,261,262,268,269,272,274,275,276,277,278,280,283,284,285,290,291,292,293,294,298,299,302,303,306,307,309,310,311,313,314,322,323,324,326,327,329,330,331,332,334,335,336,337,339,344,352,354,357,359,362,364,365,367,369,373,375,376,379,380,383,385,386,387,388,389,390,393,394,395,397,399,400,401,404,405,406,410,413,415,418,420,421,423,424,428,429,430,432,434,440,442,444,445,446,447,448,450,453,456,458,460,462,464,467,468,471,472,473,474,475,476,477,479,482,484,488,490,493,497,501,503,506,507,508,511,515,517,522,530,532,537,539,541,542,543,544,545,546,547,548,552,553,554,556,557,558,559,561,562,563,564,566,570,571,572,574,575,576,577,578,580,582,584,586,588,589,592,595,597,598,600,602,604,607,608,610,611,612,613,616,617,621,622,623,626,627,630,631,632,637,638,639,640,641,643,644,646,647,652,654,655,656,657,660,663,671,672,674,675,677,678,679,681,682,683,685,688,690,691,694,696,699,701,702,703,709,710,711,718,720,725,726,728,732,736,737,739,740,742,743,745,747,748,753,754,758,759,762,763,764,769,771,773,774,775,776,780,781,782,783,784,785,786,787,788,791,792,793,794,796,800,802,806,808,809,810,812,813,815,817,819,820,821,823,828,830,834,835,836,838,839,842,843,845,847,848,849,850,853,855,857,859,863,864,865,869,870,874,875,877,880,881,882,883,888,891,894,895,897,898,900,903,905,906,914,916,917,920,922,924,925,926,929,931,932,934,937,938,940,943,944,947,950,951,953,954,956,959,960,964,965,966,967,968,970,973,974,975,976,979,982,983,984,987,988,993,1000,1001,1003,1004,1006,1008,1009,1010,1012,1015,1016,1020,1022,1024,1026,1027,1029,1030,1032,1035,1036,1038,1039,1046,1047,1048,1049,1051,1053,1054,1058,1059,1062,1063,1064,1065,1067,1068,1070,1074,1076,1077,1078,1079,1080,1081,1082,1083,1085,1089,1090,1093,1094,1095,1096,1097,1098,1100,1101,1102,1104,1105,1107,1109,1111,1113,1114,1115,1117,1120,1121,1122,1124,1126,1127,1128,1131,1134,1135,1136,1138,1142,1145,1146,1147,1151,1152,1153,1156,1157,1159,1160,1163,1167,1171,1175,1177,1178,1179,1182,1184,1185,1186,1187,1189,1191,1192,1194],FO_SEEDS=[4,21,32,36,39,46,48,56,60,61,64,69,71,76,77,78,80,95,99,105,111,115,125,137,142,150,156,159,169,177,181,189,224,231,233,240,241,247,256,265,266,273,288,311,313,343,362,363,369,375,376,382,384,394,396,406,421,422,426,427,429,437,442,447,449,451,454,459,470,473,475,481,485,498,507,517,520,524,531,534,535,540,547,556,560,565,570,572,575,579,587,597,599,600,608,611,616,620,643,649,660,665,666,678,679,686,693,697,705,713,718,723,731,751,758,771,774,775,776,779,782,783,796,798,802,804,816,826,842,850,853,856,858,877,890,895,901,914,924,927,937,946,947,951,963,966,981,986,991,993,997,1007,1010,1018,1020,1025,1033,1044,1045,1053,1074,1076,1080,1088,1090,1091,1102,1107,1111,1112,1113,1120,1123,1124,1130,1137,1143,1147,1157,1193,1197,1200,1205,1210,1212,1213,1224,1225,1226,1227,1230,1233,1241,1258,1260,1264,1267,1276,1277,1313,1337,1341,1343,1359,1371,1405,1413,1419,1425,1443,1445,1447,1465,1489,1497,1527,1541,1547,1555,1565,1575,1585,1653,1687,1691,1693,1699,1703,1731,1735,1747,1753,1759,1775,1783,1787,1793,1795,1827,1837,1841,1845,1861,1863,1867,1869,1899,1909,1921,1933,1937,1941,1963,1975,1977,1993,1999,2011,2029,2051,2069,2081,2091,2099,2101];
+
+// ---- Card sounds. Everything is made from filtered noise here, so there are no sound files to load. ----
+const LOUD=1.7;
+let soundOn=recall('sound')!=='off',audio=null,hiss=null;
+const rough=(lo,hi)=>lo+Math.random()*(hi-lo);
+function makeHiss(ctx){const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+// One puff of noise: a filter type and pitch, how fast it rises, how long it fades, and how loud it is.
+function puff(ctx,out,noise,t,{type='bandpass',f=2500,to,q=.8,up=.001,fade=.04,v=.5}){
+  const s=ctx.createBufferSource(),k=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;k.type=type;k.Q.value=q;k.frequency.setValueAtTime(f,t);if(to)k.frequency.exponentialRampToValueAtTime(to,t+up+fade);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+up);g.gain.exponentialRampToValueAtTime(.0001,t+up+fade);
+  s.connect(k);k.connect(g);g.connect(out);s.start(t,Math.random()*.7);s.stop(t+up+fade+.02);
+}
+const SOUNDS={
+  // A card set down on the table: a small snap, then a soft thud.
+  place(p,t,v=1){const w=rough(.9,1.12);p(t,{f:2700*w,fade:.03,v:.5*v});p(t+.002,{f:1150*w,q:.9,fade:.05,v:.6*v});p(t+.004,{type:'lowpass',f:520*w,q:.5,fade:.085,v:1.5*v})},
+  // A card turned over from the deck: a quick slide, then a light snap.
+  flip(p,t,v=1){const w=rough(.92,1.1);p(t,{f:3600*w,to:5200,up:.035,fade:.03,v:.3*v});p(t+.07,{f:3000*w,fade:.022,v:.5*v});p(t+.072,{type:'lowpass',f:600,q:.5,fade:.05,v:.7*v})},
+  // Cards pulled across the table.
+  slide(p,t,v=1){p(t,{f:1500,to:3000,q:.6,up:.07,fade:.15,v:.38*v})},
+  // One card dealt: a short slide that lands softly.
+  deal(p,t,v=1){const w=rough(.9,1.1);p(t,{f:3300*w,to:2300,up:.014,fade:.032,v:.34*v});p(t+.03,{type:'lowpass',f:560*w,q:.5,fade:.045,v:.75*v})},
+  // A riffle: many edges snapping faster and faster, then the two halves pushed together.
+  shuffle(p,t,v=1){let at=0;for(let i=0;i<30;i++){p(t+at,{f:rough(2300,4200),q:1.1,fade:rough(.008,.016),v:(.24+.3*i/30)*v});at+=.0215-.011*i/30+rough(0,.003)}p(t+at+.02,{f:1300,to:2600,q:.6,up:.05,fade:.1,v:.4*v});p(t+at+.15,{type:'lowpass',f:480,q:.5,fade:.08,v:1.2*v})}
+};
+function ready(){
+  if(!soundOn)return null;
+  try{if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();hiss=makeHiss(audio);audio.out=audio.createGain();audio.out.gain.value=LOUD;audio.out.connect(audio.destination)}if(audio.state!='running')audio.resume().catch(()=>{});return audio}catch(e){return null}
+}
+function sfx(name,wait=0,v=1){const a=ready();if(!a)return;const t=a.currentTime+.005+wait;SOUNDS[name]((t,o)=>puff(a,a.out,hiss,t,o),t,v)}
+addEventListener('visibilitychange',()=>{if(audio&&document.hidden)audio.suspend().catch(()=>{})});
+// A new deal: shuffle, then the cards come down one after another along with the sound. With sound off the cards are simply there.
+const DEAL_MS=1350,dealWait=()=>soundOn?DEAL_MS:0;
+let dealT=0;
+function dealIn(shuffled=true){
+  if(!soundOn)return;const at=shuffled?.62:0,long=.62;if(shuffled)sfx('shuffle');
+  const cards=[...(klondike()?$('tab'):felt).querySelectorAll('.card')].filter(e=>!e.classList.contains('inask')),n=Math.min(13,Math.max(5,cards.length));
+  for(let i=0;i<n;i++)sfx('deal',at+i*long/n,rough(.75,1));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  cards.forEach((e,i)=>{e.style.setProperty('--wait',(at+i*long/cards.length).toFixed(3)+'s');e.classList.add('dealin')});
+  clearTimeout(dealT);dealT=setTimeout(dealt,(at+long+.3)*1000);
+}
+function dealt(){clearTimeout(dealT);for(const e of document.querySelectorAll('.dealin'))e.classList.remove('dealin')}
+// Touching the table skips the rest of the dealing picture, so a card is always where it looks like it is.
+addEventListener('pointerdown',dealt,true);
+$('soundBtn').onclick=()=>{soundOn=!soundOn;remember('sound',soundOn?'on':'off');musicText();if(soundOn)sfx('place')};
+// How many cards are left in the deck, so turning one over sounds different from moving one.
+const deckLeft=S=>S.stock?S.stock.length:S.p?(S.p[{spider:10,forty:18,canfield:9}[playing.id]]||[]).length:0;
+// The sound for one action in the games against the computer.
+function actSound(S,a){
+  if(a.pass)return;const id=S.game;
+  if(id=='war'){if(S.shown[0].length){sfx('flip');sfx('place',.14)}return}
+  if(id=='gofish')return sfx(/Go fish/.test(S.say)?'flip':'slide');
+  sfx(a.draw||a.i!=null?'flip':a.take!=null||a.crib?'slide':'place');
+}
+
+// ---- Music. Songs of one style are shuffled, and none comes back until the others have played. ----
+const MUSIC={"groups":[["Calm",[["story","Storybook","Guitar, strings and flute"],["piano","Quiet piano","Slow and soft"],["ambient","Peaceful","Harp, piano and soft strings"],["classical","Classical","Bach, Beethoven, Debussy"]]],["Jazz, blues and soul",[["jazz","Jazz","Laid-back beats, piano, flute and sax"],["brass","Big band","Trumpets, trombones and walking bass"],["blues","Blues","Electric guitar and harmonica"],["rnb","R&B","Slow grooves and smooth sax"],["funk","Funk","Horns and deep bass"],["gospel","Gospel","Organ, piano and claps"]]],["Country and folk",[["porch","Front porch","Acoustic guitar and fiddle"],["country","Country","Twangy guitar and fiddle"],["bluegrass","Bluegrass","Banjo, mandolin and fiddle"],["celtic","Celtic","Whistle, fiddle and drum"]]],["Rock and pop",[["pop","Pop","Bright and catchy"],["rock","Rock","Loud guitars and big drums"],["metal","Hard rock and metal","Heavy and fast"],["rnr","Rock and roll","1950s and 60s jukebox"]]],["Dance and beats",[["hiphop","Hip-hop","Trap and old-school beats"],["disco","Disco","Strings and a steady beat"],["house","Dance","Club beats"],["synth","80s synth","Neon and night drives"]]],["Around the world",[["latin","Latin","Salsa, bossa nova, tango"],["reggae","Reggae","Island grooves"],["epic","Adventure","Big movie-style orchestra"]]]],"tunes":[["silver","Silver Meadow","story"],["lantern","Lantern River","story"],["harbor","Winter Harbor","story"],["bridge","The Old Stone Bridge","story"],["firefly","Fireflies at Dusk","story"],["swan","Swan on the Lake","story"],["snow","First Snow","piano"],["piano1","Window Seat","piano"],["piano2","Letter Never Sent","piano"],["piano3","Paper Boats","piano"],["piano4","Half-Remembered Song","piano"],["piano5","Blue Hour","piano"],["ambient1","Slow River, Warm Stones","ambient"],["ambient2","Lanterns on the Water","ambient"],["ambient3","First Light Over Snow","ambient"],["ambient4","Breathing Room","ambient"],["ambient5","Tide Pool Morning","ambient"],["ambient6","Cloud Shadow","ambient"],["classical1","Canon in D (Pachelbel)","classical"],["classical2","Für Elise (Beethoven)","classical"],["classical3","Clair de Lune (Debussy)","classical"],["classical4","Prelude in C (Bach)","classical"],["classical5","Air on the G String (Bach)","classical"],["classical6","Arabesque No. 1 (Debussy)","classical"],["jazz1","Wandering Road","jazz"],["jazz2","Paper Lanterns","jazz"],["jazz3","Rain on the Roof Tiles","jazz"],["jazz4","Two Crossed Swords","jazz"],["jazz5","Summer Clouds","jazz"],["jazz6","The Long Way Home","jazz"],["smoke","Smoke and Brass","brass"],["curtain","Midnight Curtain","brass"],["window","Blue Window","brass"],["train","Last Train Blues","brass"],["rain","Rainy Corner","brass"],["breeze","Evening Breeze","brass"],["blues1","Two Dollars Short","blues"],["blues2","Rain Keeps My Time","blues"],["blues3","Juke Joint Jump","blues"],["blues4","Front Step Lament","blues"],["blues5","Smoke Ring Avenue","blues"],["blues6","Mojo on the Dashboard","blues"],["rnb1","Candle Wax","rnb"],["rnb2","Silk Robe Sunday","rnb"],["rnb3","Call Me When You Land","rnb"],["rnb4","Velvet Elevator","rnb"],["rnb5","Rooftop Slow Dance","rnb"],["rnb6","Honey and Static","rnb"],["funk1","Strut Like You Mean It","funk"],["funk2","Bell Bottom Boulevard","funk"],["funk3","Greasy Spoon","funk"],["funk4","Platform Shoes","funk"],["funk5","Sunday Groove Machine","funk"],["funk6","Midnight Payphone","funk"],["gospel1","Rise Up Early","gospel"],["gospel2","Mercy Comes Walking","gospel"],["gospel3","Sunday Best","gospel"],["gospel4","Down by the Still Water","gospel"],["gospel5","Tambourine Sunday","gospel"],["gospel6","Carry Me Over","gospel"],["porch","Front Porch Evening","porch"],["porch1","Screen Door Summer","porch"],["porch2","Fireflies and Sweet Tea","porch"],["porch3","Granddad Tunes the Radio","porch"],["porch4","Cornfield Waltz","porch"],["porch5","Long Shadows, Gravel Drive","porch"],["country1","Gravel Road Home","country"],["country2","Porch Light Two-Step","country"],["country3","Freight Train Blues and Gold","country"],["country4","Whiskey Colored Sky","country"],["country5","Rodeo Saturday","country"],["country6","Carolina Waltz","country"],["bluegrass1","Hound Up a Holler","bluegrass"],["bluegrass2","Cumberland Lanterns","bluegrass"],["bluegrass3","Biscuits at Daybreak","bluegrass"],["bluegrass4","Fiddler Missed the Train","bluegrass"],["bluegrass5","Blue Ridge Waltz for Ruth","bluegrass"],["bluegrass6","Kettle Creek Breakdown","bluegrass"],["celtic1","The Lantern Jig","celtic"],["celtic2","Over the Peat Road","celtic"],["celtic3","Where the Heather Sleeps","celtic"],["celtic4","Bridie Ran for the Ferry","celtic"],["celtic5","The Tinker and the Moon","celtic"],["celtic6","Kitchen Floor Reel","celtic"],["pop1","Golden Afternoon","pop"],["pop2","Dancing on the Rooftop","pop"],["pop3","Mango Skies","pop"],["pop4","Letters in the Snow","pop"],["pop5","Neon Heartbeat","pop"],["pop6","Barefoot Parade","pop"],["rock1","Redline","rock"],["rock2","Thunder Over Main Street","rock"],["rock3","Last One Standing","rock"],["rock4","Short Fuse","rock"],["rock5","Firefly Radio","rock"],["rock6","Concrete Kingdom","rock"],["metal1","Iron Tide","metal"],["metal2","Black Anvil","metal"],["metal3","Wings of Lightning","metal"],["metal4","Crown of Ashes","metal"],["metal5","Machine Heart","metal"],["metal6","March of the Ravens","metal"],["rnr1","Penny Loafer Stomp","rnr"],["rnr2","Slow Dance at the Gym","rnr"],["rnr3","Tidal Wave Wipe","rnr"],["rnr4","Saturday Sock Hop","rnr"],["rnr5","Hot Rod Row","rnr"],["rnr6","Lemonade Moon","rnr"],["hiphop1","Cold City Lights","hiphop"],["hiphop2","Corner Store Philosophy","hiphop"],["hiphop3","Silver Chains and Rain","hiphop"],["hiphop4","Cassette Summer","hiphop"],["hiphop5","Midnight Drive South","hiphop"],["hiphop6","Kings of the Crosswalk","hiphop"],["disco1","Mirrorball Avenue","disco"],["disco2","Glitter in the Headlights","disco"],["disco3","Roller Rink Romance","disco"],["disco4","Velvet Rope","disco"],["disco5","Saturday Never Ends","disco"],["disco6","Champagne Skyline","disco"],["house1","Sunrise on the Dancefloor","house"],["house2","Basement Frequencies","house"],["house3","Aurora Runner","house"],["house4","Glass Elevator","house"],["house5","Tropical Voltage","house"],["house6","Zero Gravity Freeway","house"],["synth1","Chrome Sunset","synth"],["synth2","Arcade After Hours","synth"],["synth3","Miami Rain Delay","synth"],["synth4","Laser Tag Champions","synth"],["synth5","VHS Dreams","synth"],["synth6","Countdown to Midnight","synth"],["latin1","Plaza at Midnight","latin"],["latin2","Postcards from Ipanema Street","latin"],["latin3","Rosas en la Ventana","latin"],["latin4","Cumbia del Mercado","latin"],["latin5","Fuego en el Patio","latin"],["latin6","Last Tango on Calle Nueve","latin"],["reggae1","Easy as the Tide","reggae"],["reggae2","Coconut Telephone","reggae"],["reggae3","Kingston Crosswalk","reggae"],["reggae4","Dub for the Streetlights","reggae"],["reggae5","Hammock Logic","reggae"],["reggae6","Island Mail Boat","reggae"],["epic1","Banners on the Ridge","epic"],["epic2","The Dragon Wakes","epic"],["epic3","Homeward Across the Stars","epic"],["epic4","Siege of the Iron Gate","epic"],["epic5","Map of Lost Islands","epic"],["epic6","Winter Crown","epic"]]};
+const STYLES=[['all','A mix of everything','Every song, shuffled'],['off','No music',''],...MUSIC.groups.flatMap(g=>g[1])];
+const TUNES=MUSIC.tunes.map(([id,name,style])=>({id,name,style}));
+let style=recall('music');if(!STYLES.some(s=>s[0]==style))style='story';
+let loud=parseFloat(recall('music-volume'));if(!(loud>=0&&loud<=1))loud=.5;
+const band=new Audio();let queue=[],tune=null,tuneUrl='',tuneTurn=0,wanted=false,gapT=0,fadeT=0,trouble=false,fade=1;
+const songs=()=>style=='off'?[]:TUNES.filter(t=>style=='all'||t.style==style);
+const setLoud=()=>{band.volume=Math.min(1,loud*loud*fade)};
+function nextTune(){
+  const l=songs();queue=queue.filter(t=>l.includes(t));
+  if(!queue.length){queue=l.slice();for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}if(queue.length>1&&queue[0]==tune)queue.push(queue.shift())}
+  return queue.shift();
+}
+async function tuneData(t){
+  const far=MEDIA.startsWith('http');if(far){const v=await kept('tune:'+t.id,t.id);if(v)return v.data}
+  const data=await download('music/'+t.id+'.ogg');if(far)keep('tune:'+t.id,{id:t.id,data});return data;
+}
+// The next song is fetched while this one plays, so only the very first can keep anyone waiting.
+let ahead=null,aheadT=0;
+function getAhead(){
+  if(style=='off')return;
+  if(ahead&&queue[0]==ahead.t&&songs().includes(ahead.t))return;
+  const t=nextTune();if(!t)return;queue.unshift(t);
+  const a=ahead={t,data:tuneData(t).catch(()=>{if(ahead==a)ahead=null;return null})};
+}
+function quiet(){band.pause();clearInterval(fadeT);if(tuneUrl){URL.revokeObjectURL(tuneUrl);tuneUrl='';band.removeAttribute('src');band.load()}tune=null}
+async function playTune(t,tries=0){
+  const turn=++tuneTurn;clearTimeout(gapT);if(!t||!wanted)return;
+  // silence and forget the old song first, so it can never come back under the new song's name
+  quiet();
+  let data;const ready=ahead&&ahead.t==t?ahead.data:null;ahead=null;clearTimeout(aheadT);musicText();try{data=ready&&await ready||await tuneData(t)}catch(e){
+    if(turn!=tuneTurn)return;if(tries<songs().length)return playTune(nextTune(),tries+1);
+    trouble=true;tune=null;musicText();return}
+  if(turn!=tuneTurn)return;
+  trouble=false;tune=t;tuneUrl=URL.createObjectURL(new Blob([data],{type:'audio/ogg'}));band.src=tuneUrl;
+  fadeIn();musicText();if(!document.hidden)band.play().catch(()=>{});
+  if(songs().length>1)aheadT=setTimeout(getAhead,2500);else ahead={t,data:Promise.resolve(data)};
+}
+function fadeIn(){clearInterval(fadeT);fade=.05;setLoud();fadeT=setInterval(()=>{fade=Math.min(1,fade+.08);setLoud();if(fade>=1)clearInterval(fadeT)},60)}
+band.onended=()=>{clearTimeout(gapT);gapT=setTimeout(()=>playTune(nextTune()),1800)};
+// Music starts with the first game and carries on until the app is closed or it is turned off.
+function startMusic(){if(style=='off')return;if(!wanted||trouble||!tune&&!tuneUrl){wanted=true;trouble=false;playTune(nextTune())}else if(band.paused&&!band.ended&&!document.hidden)band.play().catch(()=>{})}
+function stopMusic(){wanted=false;tuneTurn++;clearTimeout(gapT);clearInterval(fadeT);band.pause();band.removeAttribute('src');if(tuneUrl)URL.revokeObjectURL(tuneUrl);tuneUrl='';tune=null;queue=[];ahead=null;clearTimeout(aheadT)}
+addEventListener('visibilitychange',()=>{if(document.hidden)band.pause();else if(wanted&&tuneUrl&&!band.ended)band.play().catch(()=>{})});
+// A browser may hold music back until the first touch.
+addEventListener('pointerup',()=>{if(wanted&&tuneUrl&&band.paused&&!band.ended&&!document.hidden)band.play().catch(()=>{})});
+function musicText(){
+  $('musicNow').textContent=style=='off'?'':trouble?'The music could not load. Check the internet, then pick a style again.':tune?'Playing: '+tune.name:wanted?'Getting the song ready\u2026':'Music starts when you open a game.';
+  $('musicNext').hidden=!tune||songs().length<2;
+  for(const b of $('musicList').querySelectorAll('button')){const on=b.dataset.style==style;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+  $('soundBtn').textContent=soundOn?'On':'Off';$('soundBtn').setAttribute('aria-pressed',soundOn);
+}
+function pickStyle(s){
+  const same=s==style;style=s;remember('music',s);if(s=='off')stopMusic();
+  else if(!same||!tune){wanted=true;trouble=false;queue=[];ahead=null;playTune(nextTune())}
+  musicText();
+}
+let musicFrom=null;
+function showMusic(open){
+  const back=atHome()?$('home'):$('app');$('music').hidden=!open;back.inert=open;
+  if(!open){(musicFrom&&musicFrom.offsetParent?musicFrom:$('menuBtn')).focus();return}
+  $('musicLoud').value=Math.round(loud*100);musicText();$('musicBody').scrollTop=0;$('musicClose').focus({preventScroll:true});
+}
+const styleButton=([id,n,about])=>{const k=id=='off'?0:TUNES.filter(t=>id=='all'||t.style==id).length,b=make('button');b.dataset.style=id;b.append(make('b','',n),make('span','',id=='all'?k+' songs, shuffled':about));b.onclick=()=>pickStyle(id);return b};
+$('musicList').append(...STYLES.slice(0,2).map(styleButton),...MUSIC.groups.flatMap(([n,l])=>[make('h2','',n),...l.map(styleButton)]));
+$('musicLoud').oninput=e=>{loud=e.target.value/100;remember('music-volume',String(loud));setLoud()};
+$('musicNext').onclick=()=>{playTune(nextTune())};
+$('musicBtn').onclick=()=>{showMenu(false);musicFrom=$('menuBtn');showMusic(true)};
+$('homeMusic').onclick=e=>{musicFrom=e.currentTarget;showMusic(true)};
+$('musicClose').onclick=()=>showMusic(false);setLoud();
+setTimeout(()=>{if(!wanted)getAhead()},1500);
 
 // How to play, written for someone who has never seen the game. Each part is a heading followed by its lines.
 const SUITS_HELP='There are four suits. Hearts \u2665 and diamonds \u2666 are red. Spades \u2660 and clubs \u2663 are black.';
@@ -1492,9 +1645,9 @@ function paint(){
   const stuck=!won&&!tool&&g.stuck&&g.stuck(T);$('hush').hidden=!stuck;if(stuck)$('hush').textContent=stuck;
   if(won&&!hold){$('winNote').hidden=!won.note;$('winNote').textContent=won.note||'';$('winText').textContent=won.text||'You won!';$('again').textContent='Play again';$('win').style.display='flex';dayWin()}
 }
-const act=fn=>{touched=true;step();fn();keepGame();paint()};
+const act=fn=>{touched=true;step();const n=deckLeft(T);fn();sfx(deckLeft(T)==n?'place':deckLeft(T)>n?'slide':'flip');keepGame();paint()};
 function nudge(e){if(e&&e.animate)e.animate([0,-5,5,-3,0].map(x=>({transform:e.home+` translateX(${x}px)`})),220)}
-function freshTable(){if(touched&&!counted&&!daily&&T)record(playing.id,false);touched=counted=false;route=null;clearInterval(tool);tool=0;past=[];T=playing.fresh();$('win').style.display='none';clearTable();keepGame();paint()}
+function freshTable(){if(touched&&!counted&&!daily&&T)record(playing.id,false);touched=counted=false;route=null;clearInterval(tool);tool=0;past=[];T=playing.fresh();$('win').style.display='none';clearTable();keepGame();paint();dealIn()}
 function clearTable(){for(const e of onTable.values())e.remove();onTable.clear();felt.key=felt.akey=null;for(const a of felt.querySelectorAll('.ask2,.acts2'))a.remove()}
 felt.addEventListener('pointerdown',e=>{
   const el=e.target.closest('.card');if(hold||tool||!el||e.button||!el.at)return;
@@ -1521,7 +1674,7 @@ function letGo(e,ok){
 felt.addEventListener('pointerup',e=>letGo(e,true));felt.addEventListener('pointercancel',e=>letGo(e,false));
 function autoFinish(){
   const g=playing;if(tool||!g.canFinish(T))return;step();
-  tool=setInterval(()=>{if(playing!=g||!g.finish(T)||g.over(T)){clearInterval(tool);tool=0;if(playing!=g)return;keepGame()}paint()},110);paint();
+  tool=setInterval(()=>{if(playing!=g||!g.finish(T)||g.over(T)){clearInterval(tool);tool=0;if(playing!=g)return;keepGame()}else sfx('place',0,.7);paint()},110);paint();
 }
 // Fits overlapping cards into the height that is left: a face-up card shows UP of itself, a face-down one DN.
 const fan=(a,room,UP,DN)=>{let raw=0;a.forEach((n,i)=>{if(i<a.length-1)raw+=n<0?DN:UP});const k=raw>room?room/raw:1;let y=0;return a.map((n,i)=>{const at=y;y+=(n<0?DN:UP)*k;return at})};
@@ -1755,7 +1908,7 @@ const after=(ms,fn)=>{clearTimeout(beat);const g=playing;beat=setTimeout(()=>{if
 const trickGame=(R,o)=>({
   table:true,noUndo:true,R,
   ok(S){return S.game==this.id&&Array.isArray(S.hands)},
-  fresh(){const S=R.start(this.opt);after(60,()=>this.go());return S},
+  fresh(){const S=R.start(this.opt);after(60+dealWait(),()=>this.go());return S},
   resume(){T.gather=null;if(T.trick.length==(T.need||4))after(700,()=>this.collect());else this.go()},
   leave(){clearTimeout(beat)},
   over(S){return S.phase=='end'?this.result(S):null},
@@ -1781,16 +1934,16 @@ const trickGame=(R,o)=>({
     if(S.phase!='play'||S.turn!=0||!R.legal(S,0).includes(n))return false;
     this.mine(n);keepGame();paint();return true;
   },
-  mine(n){past=[];T.live=touched=true;R.play(T,0,n);this.soon()},
+  mine(n){past=[];T.live=touched=true;R.play(T,0,n);sfx('place');this.soon()},
   soon(){if(T.trick.length==(T.need||4))after(1000,()=>this.collect());else after(T.turn==0?60:620,()=>this.go())},
-  collect(){T.gather=R.win?R.win(T):winnerOf(T.trick,this.id=='spades').p;paint();after(260,()=>{T.gather=null;R.take(T);keepGame();paint();after(200,()=>this.go())})},
+  collect(){T.gather=R.win?R.win(T):winnerOf(T.trick,this.id=='spades').p;sfx('slide',.05);paint();after(260,()=>{T.gather=null;R.take(T);keepGame();paint();after(200,()=>this.go())})},
   go(){
     const S=T;if(S.phase=='tally'||S.phase=='end'||S.phase=='pass')return paint();
     if(S.phase=='bid'){if(S.turn==0)return paint();R.setBid(S,S.turn,R.bidFor(S,S.turn));keepGame();paint();return after(450,()=>this.go())}
-    if(S.turn==0){if(S.hands[0].length>1)return paint();R.play(S,0,S.hands[0][0])}else R.play(S,S.turn,R.think(S,S.turn));
+    if(S.turn==0){if(S.hands[0].length>1)return paint();R.play(S,0,S.hands[0][0])}else R.play(S,S.turn,R.think(S,S.turn));sfx('place');
     keepGame();paint();this.soon();
   },
-  next(){R.deal(T);keepGame();paint();after(300,()=>this.go())},
+  next(){R.deal(T);keepGame();clearTable();paint();dealIn();after(300+dealWait(),()=>this.go())},
   ...o
 });
 const rankWord=n=>['1st','2nd','3rd','4th'][n];
@@ -1801,7 +1954,7 @@ const hearts=trickGame(HEARTS,{
   seat:(S,p)=>'Score '+S.score[p]+(S.phase=='play'&&S.got[p]?' +'+S.got[p]:''),
   result(S){const r=S.score.filter(v=>v<S.score[0]).length,best=S.score.indexOf(Math.min(...S.score));return{lost:r>0,text:r?NAMES[best]+' won':'You won!',note:r?'You came in '+rankWord(r)+' with '+S.score[0]+' points.':'With '+S.score[0]+' points.'}},
   panel(S){
-    if(S.phase=='pass')return{text:'Pick 3 cards to pass '+(S.way==1?'left to Rosie':S.way==3?'right to June':'across to Hank'),btns:[{t:'Pass '+(S.pick.length==3?'them':S.pick.length+' of 3'),off:S.pick.length!=3,go:()=>{S.live=touched=true;HEARTS.swap(S,[...S.pick]);keepGame();paint();after(1300,()=>this.go())}}]};
+    if(S.phase=='pass')return{text:'Pick 3 cards to pass '+(S.way==1?'left to Rosie':S.way==3?'right to June':'across to Hank'),btns:[{t:'Pass '+(S.pick.length==3?'them':S.pick.length+' of 3'),off:S.pick.length!=3,go:()=>{S.live=touched=true;HEARTS.swap(S,[...S.pick]);sfx('slide');keepGame();paint();after(1300,()=>this.go())}}]};
     if(S.phase=='tally')return{text:S.moon>=0?NAMES[S.moon]+' shot the moon!':'End of hand '+S.hand,rows:[['','This hand','Total'],...NAMES.map((n,p)=>[n,'+'+S.add[p],S.score[p]])],btns:[{t:'Next hand',go:()=>this.next()}]};
   }
 });
@@ -2365,7 +2518,7 @@ const clockGame={
       if(S.cur!=null&&S.from==k)cards.push({id:S.cur,n:S.cur,x:x-.1,y:y-.28,z:80,cls:'sel',at:['go']})}
     return{w,cols,cards,spots:[],tags}},
   lift:()=>null,drops:()=>[],step(S){S.from=cR(S.cur)-1;CLOCK.move(S)},
-  tap(S){if(S.cur==null)return false;touched=S.live=true;this.step(S);keepGame();paint();return true},
+  tap(S){if(S.cur==null)return false;touched=S.live=true;this.step(S);sfx('place');keepGame();paint();return true},
   canFinish:S=>S.cur!=null&&S.n>2,finish(S){if(S.cur==null)return false;S.live=true;this.step(S);return true},
   hint:S=>S.cur==null?null:{cards:[S.cur],say:'Tap anywhere. '+nameOf(S.cur).replace('the','The')+' goes to '+(cR(S.cur)==13?'the middle.':cR(S.cur)+" o'clock.")}
 };
@@ -2379,7 +2532,7 @@ function ownHand({W,H},h,f){
 }
 const seatGame=(R,o)=>({
   table:true,noUndo:true,again:false,names:NAMES,pace:850,
-  ok(S){return S.game==this.id},fresh(){const S=R.start(this.opt);S.pick=S.pick||[];after(500,()=>this.go());return S},
+  ok(S){return S.game==this.id},fresh(){const S=R.start(this.opt);S.pick=S.pick||[];after(500+dealWait(),()=>this.go());return S},
   resume(){after(500,()=>this.go())},leave(){clearTimeout(beat)},over(S){return S.phase=='end'?this.result(S):null},
   hand:S=>S.hands[0],look:()=>({}),
   view(S,box){const v=ownHand(box,this.hand(S),c=>this.look(S,c)),{w,cols,cx,topY,slim,k}=v,N=this.names.length,tags=[],yT=slim?.2:.05;
@@ -2389,9 +2542,9 @@ const seatGame=(R,o)=>({
     for(let p=0;p<N;p++)tags.push({x:put[p][0],y:p?put[p][1]:low?topY+.1:topY-(slim?1.1:.62),cls:put[p][2]+' seat'+(S.turn==p&&S.phase!='end'?' turn':''),text:this.names[p]+'\n'+this.seat(S,p)+(p&&S.msg&&S.msg[p]?'\n'+S.msg[p]:'')});
     this.middle(S,v);v.panel=this.panel?this.panel(S):undefined;v.acts=S.turn==0&&this.acts?this.acts(S):undefined;if(v.acts&&!v.acts.length)v.acts=undefined;return v},
   lift:()=>null,drops:()=>[],
-  mine(a){touched=T.live=true;R.act(T,0,a);T.pick=[];keepGame();paint();after(T.turn==0?300:this.pace,()=>this.go())},
-  go(){const S=T;if(S.phase=='tally'||S.phase=='end'||S.turn==0||S.turn<0)return paint();R.act(S,S.turn,R.think(S,S.turn));keepGame();paint();after(this.pace,()=>this.go())},
-  next(){R.deal(T);T.pick=[];keepGame();paint();after(600,()=>this.go())},
+  mine(a){touched=T.live=true;R.act(T,0,a);actSound(T,a);T.pick=[];keepGame();paint();after(T.turn==0?300:this.pace,()=>this.go())},
+  go(){const S=T;if(S.phase=='tally'||S.phase=='end'||S.turn==0||S.turn<0)return paint();const a=R.think(S,S.turn);R.act(S,S.turn,a);actSound(S,a);keepGame();paint();after(this.pace,()=>this.go())},
+  next(){R.deal(T);T.pick=[];keepGame();clearTable();paint();dealIn();after(600+dealWait(),()=>this.go())},
   flip(c,max){const P=T.pick,i=P.indexOf(c);if(i>=0)P.splice(i,1);else{if(P.length>=max)P.shift();P.push(c)}keepGame();paint();return true},
   hint(S){if(S.turn!=0||S.phase=='tally'||S.phase=='end')return null;return this.tell(S,R.think(S,0))},
   ...o
@@ -2487,10 +2640,10 @@ const crib=seatGame(CRIB,{id:'crib',name:'Cribbage',names:['You','Hank'],cards:[
 // Euchre and Pinochle use the trick table, with calling before the play
 const callGame=(R,o)=>trickGame(R,{again:false,
   resume(){T.gather=null;if(T.phase=='play'&&T.trick.length==(T.need||4))after(700,()=>this.collect());else this.go()},
-  call(a){touched=T.live=true;T.picked=null;R.call(T,0,a);keepGame();paint();after(500,()=>this.go())},
+  call(a){touched=T.live=true;T.picked=null;R.call(T,0,a);if(a.c!=null)sfx('place');keepGame();paint();after(500,()=>this.go())},
   go(){const S=T;if(S.phase=='tally'||S.phase=='end'||S.turn<0)return paint();
     if(S.phase!='play'){if(S.turn==0)return paint();R.call(S,S.turn,R.callFor(S,S.turn));keepGame();paint();return after(750,()=>this.go())}
-    if(S.turn==0){if(S.hands[0].length>1)return paint();R.play(S,0,S.hands[0][0])}else R.play(S,S.turn,R.think(S,S.turn));keepGame();paint();this.soon()},...o});
+    if(S.turn==0){if(S.hands[0].length>1)return paint();R.play(S,0,S.hands[0][0])}else R.play(S,S.turn,R.think(S,S.turn));sfx('place');keepGame();paint();this.soon()},...o});
 const euchre=callGame(EUCHRE,{tall:true,id:'euchre',name:'Euchre',cards:[{s:0,r:11,u:1},{s:3,r:11,u:1}],opt:+recall('euchre-goal')||10,
   options:{menu:'Game length',title:'How long a game?',list:[[5,'To 5 points','Shorter'],[10,'To 10 points','Full game']],set(v){remember('euchre-goal',v)}},
   status:S=>'Us '+S.score[0]+' \u00b7 Them '+S.score[1],
@@ -2550,6 +2703,7 @@ function play(id,day=null){
   $('types').hidden=!!day||t&&!playing.options;$('types').textContent=t&&playing.options?playing.options.menu||'Game type':'Game type';$('undo').hidden=$('restart').hidden=false;$('hush').classList.toggle('high',false);
   if(t){const v=loadGame(playing);if(v&&!playing.over(v.S)){T=v.S;past=v.past;if(v.opt!=null&&!day)playing.opt=v.opt;touched=!!v.touched;counted=!!v.counted;clearTable();paint();if(playing.resume)playing.resume()}else{touched=false;freshTable()}}
   else playing.open();
+  startMusic();
   $('menuBtn').focus({preventScroll:true});
 }
 function goHome(){
